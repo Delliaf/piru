@@ -24,7 +24,26 @@ permissions:
   contents: read
 
 jobs:
+  translation-check:
+    name: Russian localization and database integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate UI and database overlays on real upstream data
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ru-check"
+          cp Piru/Localizable.xcstrings "$RUNNER_TEMP/ru-check/Localizable.xcstrings"
+          python3 localization/apply_ru_android.py "$RUNNER_TEMP/ru-check/Localizable.xcstrings"
+          pipeline/fetch-db.sh
+          cp Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
+          python3 localization/apply_ru_substance_names.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
+          python3 localization/apply_ru_reference.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
+          python3 localization/verify_ru_overlay.py Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
+
   apk:
+    needs: translation-check
     name: ARM64 APK (release)
     # macos-latest: macos-15 is no longer a label GitHub schedules, and macos-14's
     # Xcode is too old for the package's swift-tools-version.
@@ -203,3 +222,20 @@ jobs:
           name: Piru-arm64-apk
           path: ${{ runner.temp }}/Piru-arm64*.apk
           if-no-files-found: error
+      - name: Russian Android launch smoke test
+        id: smoke
+        continue-on-error: true
+        timeout-minutes: 12
+        run: bash localization/android_ru_smoke.sh "$RUNNER_TEMP/Piru-arm64.apk" "$RUNNER_TEMP/ru-ui"
+      - name: Upload Russian Android UI evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Russian-Android-UI
+          path: ${{ runner.temp }}/ru-ui
+          if-no-files-found: ignore
+      - name: Report visual test status
+        if: always()
+        run: |
+          echo "Russian UI smoke test: ${{ steps.smoke.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Screenshots still require human visual review; APK generation and emulator availability are separate checks." >> "$GITHUB_STEP_SUMMARY"

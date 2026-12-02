@@ -19,3 +19,7 @@ The APK workflow now coalesces new pushes on the same ref, so subsequent localiz
 ## Reference vocabulary
 
 All 23 English category mechanism summaries and descriptions are translated with their exact source text pinned; staging fails if that text changes. All 263 IDs listed in upstream effect_vocab_zh.json now have Russian labels. The actual bundled vocabulary may contain additional IDs; staging reports those separately. Russian label resolution falls back to English, while numeric pharmacology and original source rows remain untouched. Untranslated per-substance prose remains in its source language, and external web pages are not yet translated. This is not a clinical review.
+
+## Verification
+
+CI now first checks the real manifest-pinned SQLite database on a Linux runner and compares every table before/after, allowing only ru rows in the three localization tables. The macOS APK build depends on that check. After a successful APK upload, CI attempts a Russian-locale Android emulator launch, records the accessibility tree, screenshot and logcat, and reports emulator failures separately; the APK is retained. A successful smoke test is not a full screen-by-screen visual review. Hosted Apple Silicon runners may lack the emulator hypervisor. The current base is upstream main, 16 commits after android-v1.15; the active older builds already reached the Android bridge, so a downgrade without an observed compiler error would risk discarding newer UI translations and database fixes.
