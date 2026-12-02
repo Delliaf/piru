@@ -1,0 +1,138 @@
+name: Android localization fast build (Linux)
+on:
+  push:
+    branches:
+      - localization/linux-fast-build
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: piru-linux-localization-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test APK resource replacement
+        run: python3 localization/test_fast_repackage.py
+      - name: Validate UI and prepare real reference data
+        run: |
+          set -euo pipefail
+          cp Piru/Localizable.xcstrings "$RUNNER_TEMP/Localizable.xcstrings"
+          python3 localization/apply_ru_android.py "$RUNNER_TEMP/Localizable.xcstrings"
+          pipeline/fetch-db.sh
+          python3 localization/prepare_fast_catalog.py Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/catalog.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-localized-catalog
+          path: ${{ runner.temp }}/catalog.sqlite
+          retention-days: 7
+          if-no-files-found: error
+
+  fast-apk:
+    if: github.ref == 'refs/heads/localization/linux-fast-build'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Find a successful full baseline on this experimental branch
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          API="repos/$GITHUB_REPOSITORY"
+          RUNS=$(gh api "$API/actions/workflows/android-apk.yml/runs?branch=localization%2Flinux-fast-build&status=success&per_page=30" --jq '.workflow_runs[] | [.id, .head_sha] | @tsv')
+          while IFS=$'\t' read -r ID SHA; do
+            [ -n "$ID" ] || continue
+            if ! git merge-base --is-ancestor "$SHA" "$GITHUB_SHA"; then continue; fi
+            if [ "$(gh api "$API/actions/runs/$ID/artifacts" --jq '[.artifacts[] | select(.name == "Piru-arm64-unsigned" and .expired == false)] | length')" != 1 ]; then continue; fi
+            echo "run=$ID" >> "$GITHUB_OUTPUT"
+            echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+            echo "Using baseline $ID ($SHA)"
+            exit 0
+          done <<< "$RUNS"
+          echo "::notice::No full baseline yet. Unit and database tests still ran. Dispatch Android APK on localization/linux-fast-build once."
+          echo "No full baseline yet. Run Android APK once on this branch, then rerun this Linux workflow." >> "$GITHUB_STEP_SUMMARY"
+      - name: Download unsigned baseline
+        if: steps.baseline.outputs.run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_RUN: ${{ steps.baseline.outputs.run }}
+        run: gh run download "$BASE_RUN" --repo "$GITHUB_REPOSITORY" --name Piru-arm64-unsigned --dir baseline
+      - uses: actions/download-artifact@v4
+        if: steps.baseline.outputs.run != ''
+        with:
+          name: verified-localized-catalog
+          path: localized
+      - name: Repackage only allowed localization changes
+        if: steps.baseline.outputs.run != ''
+        env:
+          BASE_SHA: ${{ steps.baseline.outputs.sha }}
+        run: |
+          python3 localization/fast_repackage.py --base-apk baseline/Piru-arm64-unsigned.apk \
+            --database localized/catalog.sqlite --output "$RUNNER_TEMP/unsigned.apk" \
+            --base-commit "$BASE_SHA" --target-commit "$GITHUB_SHA"
+      - uses: actions/setup-java@v4
+        if: steps.baseline.outputs.run != ''
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Align, sign, verify and check package identity
+        if: steps.baseline.outputs.run != ''
+        env:
+          PIRU_KEYSTORE_B64: ${{ secrets.PIRU_KEYSTORE_B64 }}
+          PIRU_KEYSTORE_PASSWORD: ${{ secrets.PIRU_KEYSTORE_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -n "$PIRU_KEYSTORE_B64" && test -n "$PIRU_KEYSTORE_PASSWORD"
+          sdkmanager "build-tools;36.0.0"
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          umask 077
+          KEY="$RUNNER_TEMP/piru-fast.p12"
+          trap 'rm -f "$KEY"' EXIT
+          printf '%s' "$PIRU_KEYSTORE_B64" | base64 --decode > "$KEY"
+          "$TOOLS/zipalign" -P 16 -f 4 "$RUNNER_TEMP/unsigned.apk" "$RUNNER_TEMP/aligned.apk"
+          mkdir -p "$RUNNER_TEMP/fast-release"
+          APK="$RUNNER_TEMP/fast-release/Piru-arm64-linux-test.apk"
+          "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias piru \
+            --ks-pass env:PIRU_KEYSTORE_PASSWORD --key-pass env:PIRU_KEYSTORE_PASSWORD \
+            --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
+            --out "$APK" "$RUNNER_TEMP/aligned.apk"
+          "$TOOLS/zipalign" -c -P 16 4 "$APK"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          CERT=$("$TOOLS/apksigner" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          test -n "$CERT"
+          VERSION=$(python3 -c 'import re; print(re.search(r"MARKETING_VERSION = ([\d.]+);", open("Piru.xcodeproj/project.pbxproj").read()).group(1))')
+          CODE=$(python3 -c 'import re; print(re.search(r"CURRENT_PROJECT_VERSION = (\d+);", open("Piru.xcodeproj/project.pbxproj").read()).group(1))')
+          BADGING=$("$TOOLS/aapt" dump badging "$APK")
+          printf '%s\n' "$BADGING" | grep -F "package: name='glass.kagerou.piru'"
+          printf '%s\n' "$BADGING" | grep -F "versionName='$VERSION'"
+          printf '%s\n' "$BADGING" | grep -F "versionCode='$CODE'"
+          if gh release view --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download --repo "$GITHUB_REPOSITORY" --pattern signing-cert-sha256.txt --output "$RUNNER_TEMP/previous-cert.txt"
+            test "$(cat "$RUNNER_TEMP/previous-cert.txt")" = "$CERT"
+          fi
+          cd "$RUNNER_TEMP/fast-release"
+          printf '%s\n' "$CERT" > signing-cert-sha256.txt
+          sha256sum Piru-arm64-linux-test.apk > Piru-arm64-linux-test.apk.sha256
+          echo "Experimental APK only; no production release modified." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.baseline.outputs.run != ''
+        with:
+          name: Piru-arm64-linux-test
+          path: ${{ runner.temp }}/fast-release/
+          if-no-files-found: error
