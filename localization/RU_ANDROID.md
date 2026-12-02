@@ -9,3 +9,9 @@ The offline substance database is separate from the UI catalog: external source 
 Terminology: dose = доза; strength in medication context = содержание действующего вещества; route = путь введения; half-life = период полувыведения; clearance = клиренс; model = расчётная модель, not a measurement; inventory = запасы; session = сессия; journal = журнал. Preserve format placeholders and English source keys. Android follows the system/app language. Russian translations are applied to the staged catalog before Skip transpilation.
 
 CI uses the existing macOS Android workflow, triggered by push to localization/ru-android when Actions are enabled. Its APK uses a throwaway signing key and cannot upgrade the upstream APK in place. UI rendering and Android compilation still need an actual successful CI run/device test.
+
+## Russian reference names
+
+The Android staging step now applies 616 curated Russian name mappings to the already checksum-verified *copy* of the bundled database, without changing substance IDs, canonical identities, aliases, dose data, calculations, source priority or the upstream manifest. ContentLanguage recognizes ru (including ru-RU); missing titles remain canonical, and prose still falls back to English. The exact matched count is printed at staging; mappings are not a claim of full coverage of the 1,680-substance catalog. External articles and free-text pharmacology are still untranslated. No runtime network translation is used.
+
+The APK workflow now coalesces new pushes on the same ref, so subsequent localization commits do not queue redundant macOS jobs indefinitely. A real device/emulator test is still required.

@@ -7,7 +7,7 @@ import os
 /// the resolver treats as an English-tier fallback. Carries the SQL fragments
 /// for locale-first text resolution so every text table resolves the same way.
 ///
-/// Spanish, French and Korean are UI languages whose substance *text* resolves
+/// Spanish, French, Korean and Russian are UI languages whose substance *text* resolves
 /// as English — the bundled DB carries no prose in them — so only their
 /// substance titles differ (see ``LocalizedSubstanceName``). Every text resolver
 /// gates on ``isChinese``, never on `!= .en`.
@@ -15,6 +15,7 @@ nonisolated enum ContentLanguage: String {
     case en
     case es
     case fr
+    case ru
     case ko
     case zhHans = "zh-Hans"
     case zhHant = "zh-Hant"
@@ -39,6 +40,16 @@ nonisolated enum ContentLanguage: String {
                 || Self.isLatinOrGreek(scalar)
                 || (isChinese && scalar.properties.isIdeographic)
                 || (isKorean && Self.isHangul(scalar))
+                || (self == .ru && Self.isCyrillic(scalar))
+        }
+    }
+
+    private static func isCyrillic(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.value {
+        case 0x0400 ... 0x052F, 0x1C80 ... 0x1C8F, 0xA640 ... 0xA69F:
+            true
+        default:
+            false
         }
     }
 
@@ -92,6 +103,8 @@ nonisolated enum ContentLanguage: String {
             self = .fr
         } else if id.hasPrefix("ko") {
             self = .ko
+        } else if id.hasPrefix("ru") {
+            self = .ru
         } else if id.hasPrefix("zh") {
             let traditional = ["hant", "tw", "hk", "mo"].contains { id.contains($0) }
             self = traditional ? .zhHant : .zhHans

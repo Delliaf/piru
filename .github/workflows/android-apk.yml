@@ -16,6 +16,10 @@ on:
     branches:
       - localization/ru-android
 
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
