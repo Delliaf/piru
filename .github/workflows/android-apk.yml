@@ -29,13 +29,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/cache/restore@v4
+        id: original-db
+        with:
+          path: Piru/Data/piru-substances.sqlite
+          key: piru-original-db-${{ hashFiles('Piru/Data/manifest.json') }}
+      - name: Fetch and verify exact original database
+        run: pipeline/fetch-db.sh
+      - uses: actions/cache/save@v4
+        if: steps.original-db.outputs.cache-hit != 'true'
+        with:
+          path: Piru/Data/piru-substances.sqlite
+          key: piru-original-db-${{ hashFiles('Piru/Data/manifest.json') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Piru-original-catalog
+          path: Piru/Data/piru-substances.sqlite
+          retention-days: 90
+          if-no-files-found: error
       - name: Validate UI and database overlays on real upstream data
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/ru-check"
           cp Piru/Localizable.xcstrings "$RUNNER_TEMP/ru-check/Localizable.xcstrings"
           python3 localization/apply_ru_android.py "$RUNNER_TEMP/ru-check/Localizable.xcstrings"
-          pipeline/fetch-db.sh
           cp Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/apply_ru_substance_names.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/apply_ru_reference.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
@@ -147,8 +164,15 @@ jobs:
                  "$PIRU_ANDROID/downloads/ndk.zip"
           df -h "$GITHUB_WORKSPACE"
 
-      - name: Substance database
-        run: pipeline/fetch-db.sh
+      - name: Restore exact verified database from the Linux validation job
+        uses: actions/download-artifact@v4
+        with:
+          name: Piru-original-catalog
+          path: Piru/Data
+      - name: Verify the original catalog again
+        run: |
+          python3 -c 'import hashlib,json,pathlib; p=pathlib.Path("Piru/Data"); assert hashlib.sha256((p/"piru-substances.sqlite").read_bytes()).hexdigest()==json.loads((p/"manifest.json").read_text())["sqlite_sha256"]'
+
 
       # staging clones six vendored repositories, and a runner's network drops one of
       # them often enough to fail the whole build on a clone that would work a minute

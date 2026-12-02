@@ -18,3 +18,7 @@ After a successful full baseline, pushes containing only the six explicitly allo
 ## Limitations
 
 This is a proof-of-concept, not a fully Linux-native Swift/Skip build. The new stamp reading code and real Skip resource layout require an actual compiled APK and on-device update test. Synthetic ZIP unit tests cover unchanged executable content, missing/wrong stamp, exact UI replacement, unknown syntax, signed baseline rejection, and bad database. Changes outside the allowlist require a new full baseline. Baseline retention is finite; if expired, create another full baseline. The production workflow has not been edited.
+
+## Immutable database input
+
+The upstream db release is mutable. Full builds now save the manifest-verified original database as an artifact and use the exact same input in the macOS compilation job. Both workflows cache the verified original with an exact manifest-derived key; every restored file is checked again. The initial Linux run on 2026-12-02 passed all eight synthetic APK tests, but upstream replaced the database asset with SHA-256 f33a953d… while this branch pins 8b9c8b60…. The real database check therefore stopped safely. No database or production APK was published. A matching original snapshot or explicitly reviewed upstream rebase is required if the original input cannot be recovered.
