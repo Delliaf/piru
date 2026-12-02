@@ -11,9 +11,6 @@ name: Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - localization/ru-android
 
 concurrency:
   group: android-apk-${{ github.ref }}
@@ -23,55 +20,7 @@ permissions:
   contents: read
 
 jobs:
-  cleanup-old-runs:
-    name: Remove superseded Android build runs
-    if: github.ref == 'refs/heads/localization/ru-android'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-      contents: read
-    steps:
-      - name: Keep only the newest localization build
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          API="repos/$GITHUB_REPOSITORY"
-          LIST="$API/actions/workflows/android-apk.yml/runs?per_page=100"
-          FILTER=".workflow_runs[] | select(.head_branch == \"localization/ru-android\" and .run_number < $GITHUB_RUN_NUMBER) | .id"
-          OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
-          for id in $OLD; do
-            test "$id" != "$GITHUB_RUN_ID"
-            status=$(gh api "$API/actions/runs/$id" --jq .status)
-            if [ "$status" != completed ]; then
-              gh api -X POST "$API/actions/runs/$id/cancel" || true
-            fi
-          done
-          for attempt in $(seq 1 24); do
-            OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
-            if [ -z "$OLD" ]; then
-              echo "All previous localization builds removed."
-              exit 0
-            fi
-            for id in $OLD; do
-              test "$id" != "$GITHUB_RUN_ID"
-              status=$(gh api "$API/actions/runs/$id" --jq .status 2>/dev/null || true)
-              if [ "$status" = completed ]; then
-                gh api -X DELETE "$API/actions/runs/$id"
-                echo "Removed obsolete build $id"
-              fi
-            done
-            sleep 5
-          done
-          OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
-          if [ -n "$OLD" ]; then
-            echo "::warning::Some old run records are still present: $OLD"
-          fi
-
   translation-check:
-    needs: cleanup-old-runs
     name: Russian localization and database integrity
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -259,7 +208,7 @@ jobs:
           name: Piru-arm64-unsigned
           path: ${{ runner.temp }}/Piru-arm64-unsigned.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
 
       - name: Sign temporary smoke-test APK (never distributed)
         continue-on-error: true
@@ -299,7 +248,7 @@ jobs:
 
 
   release:
-    name: Sign and publish with the permanent fork key
+    name: Sign experimental full-build artifact
     needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 15

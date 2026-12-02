@@ -307,6 +307,10 @@ def stage_resources(tree: Path):
     subprocess.run(["python3", str(REPO / "localization/apply_ru_reference.py"), str(resources / catalog.name)], check=True)
     subprocess.run(["python3", str(REPO / "localization/apply_ru_class_mechanisms.py"), str(resources / catalog.name)], check=True)
     subprocess.run(["python3", str(REPO / "localization/apply_ru_individual_mechanisms.py"), str(resources / catalog.name)], check=True)
+    # The catalog identity travels with the asset, not the compiled Swift code.
+    (resources / "piru-catalog-sha256.txt").write_text(
+        hashlib.sha256((resources / catalog.name).read_bytes()).hexdigest(), encoding="ascii"
+    )
     flatten_asset_catalog(REPO / "Shared/Assets.xcassets", resources / "Module.xcassets")
     shutil.copytree(REPO / "Piru/Resources/Licenses", resources / "Licenses", dirs_exist_ok=True)
     shutil.copytree(ANDROID / "licenses", resources / "Licenses", dirs_exist_ok=True)

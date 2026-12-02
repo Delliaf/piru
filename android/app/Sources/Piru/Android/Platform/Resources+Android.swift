@@ -75,9 +75,20 @@
             let fileManager = FileManager.default
             let destination = folder.appendingPathComponent(file)
             let stampFile = folder.appendingPathComponent(".\(file).stamp")
+            // A Linux localization APK can reuse the compiled library.
+            // Read the catalog identity from the APK itself.
+            let identity: String
+            if file == catalogFile {
+                guard let catalogIdentity = catalogStamp(manager) else {
+                    return .failure(.failed("Missing or invalid catalog identity"))
+                }
+                identity = catalogIdentity
+            } else {
+                identity = stamp
+            }
             let staging = folder.appendingPathComponent(".\(file).partial")
             if fileManager.fileExists(atPath: destination.path),
-               (try? String(contentsOf: stampFile, encoding: .utf8)) == stamp {
+               (try? String(contentsOf: stampFile, encoding: .utf8)) == identity {
                 return .success(destination)
             }
 
@@ -91,7 +102,7 @@
                 try write(asset, to: staging)
                 guard rename(staging.path, destination.path) == 0 else { throw WriteError.system(errno) }
                 syncDirectory(folder)
-                try stamp.write(to: stampFile, atomically: true, encoding: .utf8)
+                try identity.write(to: stampFile, atomically: true, encoding: .utf8)
             } catch {
                 try? fileManager.removeItem(at: staging)
                 switch error {
@@ -156,6 +167,19 @@
             var info = statvfs()
             guard statvfs(url.path, &info) == 0 else { return nil }
             return Int64(info.f_bavail) * Int64(info.f_frsize)
+        }
+
+        /// SHA-256 of the bundled database, generated alongside it and checked by CI.
+        private static func catalogStamp(_ manager: AndroidAssetManager) -> String? {
+            guard let marker = manager.open(from: "\(assetDirectory)/piru-catalog-sha256.txt", mode: .streaming) else {
+                return nil
+            }
+            defer { marker.close() }
+            guard marker.length == 64, let bytes = marker.read(size: 64),
+                  let value = String(data: bytes, encoding: .utf8), value.utf8.count == 64,
+                  value.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) })
+            else { return nil }
+            return value
         }
 
         /// The resource stamp of this APK.
