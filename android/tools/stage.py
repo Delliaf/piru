@@ -302,6 +302,7 @@ def stage_resources(tree: Path):
         *sorted((REPO / "Piru/Fonts").glob("*")),
     ]:
         shutil.copy2(source, resources / source.name)
+    subprocess.run(["python3", str(REPO / "localization/apply_ru_android.py"), str(resources / "Localizable.xcstrings")], check=True)
     flatten_asset_catalog(REPO / "Shared/Assets.xcassets", resources / "Module.xcassets")
     shutil.copytree(REPO / "Piru/Resources/Licenses", resources / "Licenses", dirs_exist_ok=True)
     shutil.copytree(ANDROID / "licenses", resources / "Licenses", dirs_exist_ok=True)

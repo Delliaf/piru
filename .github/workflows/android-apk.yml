@@ -12,6 +12,9 @@ name: Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - localization/ru-android
 
 permissions:
   contents: read
@@ -48,6 +51,11 @@ jobs:
           # The substance database is fetched by pipeline/fetch-db.sh, which asks git
           # for the root of the tree, so the history has to be there.
           fetch-depth: 1
+
+      - name: Validate Russian translation overlay
+        run: |
+          cp Piru/Localizable.xcstrings "$RUNNER_TEMP/Localizable.xcstrings"
+          python3 localization/apply_ru_android.py "$RUNNER_TEMP/Localizable.xcstrings"
 
       - name: JDK 21
         run: |
