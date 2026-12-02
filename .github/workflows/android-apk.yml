@@ -279,7 +279,7 @@ jobs:
   release:
     name: Sign and publish with the permanent fork key
     needs: apk
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
@@ -293,8 +293,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install Android build tools
-        run: sdkmanager "build-tools;36.0.0"
+      - name: Check preinstalled Android build tools
+        run: test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner" && test -x "$ANDROID_HOME/build-tools/36.0.0/zipalign" && test -x "$ANDROID_HOME/build-tools/36.0.0/aapt"
       - name: Sign and verify APK
         env:
           PIRU_KEYSTORE_B64: ${{ secrets.PIRU_KEYSTORE_B64 }}
