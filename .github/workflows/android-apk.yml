@@ -74,7 +74,7 @@ jobs:
     needs: cleanup-old-runs
     name: Russian localization and database integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -92,30 +92,8 @@ jobs:
           python3 localization/apply_ru_reference.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/apply_ru_class_mechanisms.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/verify_ru_overlay.py Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
-          python3 localization/test_ru_prose.py
-      - name: Cache reference prose translations
-        id: prose-cache
-        uses: actions/cache@v4
-        with:
-          path: localization/ru_reference_prose.generated.json
-          key: ru-prose-v1-${{ hashFiles('Piru/Data/manifest.json', 'localization/translate_ru_prose.py', 'localization/ru_class_mechanisms.json', 'localization/ru_android.json') }}
-      - name: Install offline translation tools
-        if: steps.prose-cache.outputs.cache-hit != 'true'
-        run: |
-          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install transformers==4.57.1 ctranslate2==4.6.0 sentencepiece sacremoses
-      - name: Translate remaining public English reference prose offline
-        if: steps.prose-cache.outputs.cache-hit != 'true'
-        run: python localization/translate_ru_prose.py generate Piru/Data/piru-substances.sqlite localization/ru_reference_prose.generated.json --cache "$RUNNER_TEMP/ru-model"
-      - name: Check translated database
-        run: |
-          python localization/translate_ru_prose.py apply "$RUNNER_TEMP/ru-check/catalog.sqlite" localization/ru_reference_prose.generated.json
-          python localization/verify_ru_overlay.py Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Russian-reference-prose
-          path: localization/ru_reference_prose.generated.json
-          if-no-files-found: error
+          python3 localization/apply_ru_individual_mechanisms.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
+          python3 localization/verify_ru_overlay.py Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
 
   apk:
     needs: translation-check
@@ -152,10 +130,6 @@ jobs:
           # for the root of the tree, so the history has to be there.
           fetch-depth: 1
 
-      - uses: actions/download-artifact@v4
-        with:
-          name: Russian-reference-prose
-          path: localization
       - name: Validate Russian translation overlay
         run: |
           cp Piru/Localizable.xcstrings "$RUNNER_TEMP/Localizable.xcstrings"
@@ -393,7 +367,7 @@ jobs:
           printf '%s\n' "$CERT" > signing-cert-sha256.txt
           cp "$APK" "Piru-$VERSION-arm64.apk"
           sha256sum "Piru-$VERSION-arm64.apk" > "Piru-$VERSION-arm64.apk.sha256"
-          NOTES="Русская локализация Piru. Версия оригинала $VERSION, код сборки $CODE. Постоянная подпись форка; обновления поверх предыдущих релизов этого форка сохраняют данные. Оригинальный APK подписан другим ключом. Справочная проза частично переведена автоматически и отмечена; неподтверждённые переводы оставлены на языке источника. Исходный коммит: $GITHUB_SHA."
+          NOTES="Русская локализация Piru. Версия оригинала $VERSION, код сборки $CODE. Постоянная подпись форка; обновления поверх предыдущих релизов этого форка сохраняют данные. Оригинальный APK подписан другим ключом. Справочная проза переведена частично вручную; остальные статьи сохранены на языке источника. Исходный коммит: $GITHUB_SHA."
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" "Piru-$VERSION-arm64.apk" "Piru-$VERSION-arm64.apk.sha256" signing-cert-sha256.txt --repo "$GITHUB_REPOSITORY" --clobber
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "Piru $VERSION" --notes "$NOTES" --latest

@@ -32,10 +32,14 @@ The macOS build uploads an unsigned intermediate APK. A separate Linux release j
 
 All 34 upstream class-mechanism templates now have source-exact Russian translations. 37 further names were added, for 653 curated name mappings. Source priority stays ahead of Russian language preference. The CI integrity check permits only added Russian mechanism rows; original scientific facts remain unchanged. Actual database match counts are printed during staging.
 
-## Offline Russian reference prose
+## Reference prose policy
 
-CI now generates a cached, source-keyed overlay for descriptions and mechanisms_summary from public bundled data only, using Helsinki-NLP/opus-mt-en-ru at revision d233a4e3d86c87375aaa69b518dbf4435a8b0c97. Exact existing translations are preferred; automatic translations are visibly marked. Numeric tokens, URLs and selected technical identifiers are checked. Failed/overlong translations fall back to source text. The generated JSON is retained as a CI artifact, then applied to the verified staged DB with original source and citation IDs preserved. No user journal data is processed and no medical calculations change. The unit test covers guard checks and repeat application. External live websites, Chinese-only prose and the other free-text fields (including dose and interaction notes and detailed subjective-effect descriptions) are not comprehensively translated by this pass. Machine translation is not clinical review; actual coverage requires the CI run. Signing and version remain unchanged.
+Automatic translation has been removed at the owner's request. Only explicitly authored, source-matched Russian text is shipped; untranslated records retain the original. No translation model is invoked in CI.
 
 ## Expanded canonical-name coverage
 
-Compared against the 1,680-record substances snapshot. Added 451 exact canonical-name mappings for recognizable medicines, preparations, chemicals and botanical names; 1104 snapshot names now match the Russian map without a curated display override. Technical identifiers, code names, brands and remaining uncertain identities retain their source spelling instead of receiving an invented Russian name. Original canonical identities and aliases remain unchanged. The translation model decodes with the target-language SentencePiece vocabulary explicitly.
+Compared against the 1,680-record substances snapshot. Added 451 exact canonical-name mappings for recognizable medicines, preparations, chemicals and botanical names; 1104 snapshot names now match the Russian map without a curated display override. Technical identifiers, code names, brands and remaining uncertain identities retain their source spelling instead of receiving an invented Russian name. Original canonical identities and aliases remain unchanged. 
+
+## Individual mechanisms
+
+35 of 100 curated individual mechanism articles translated directly from their exact English source, preserving all source references. The remaining items and other source articles are not yet translated. This is linguistic translation, not independent clinical verification.

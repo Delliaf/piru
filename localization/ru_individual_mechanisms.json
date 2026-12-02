@@ -1,0 +1,387 @@
+[
+  {
+    "name": "1,4-Butanediol",
+    "source": {
+      "summary": "Prodrug → GHB (GABA-B Agonist)",
+      "description": "A prodrug converted to GHB via alcohol dehydrogenase and aldehyde dehydrogenase. The active form acts on GHB and GABA-B receptors. Onset and duration depend on hepatic enzyme activity; co-ingestion with ethanol competitively inhibits ADH-mediated conversion, unpredictably delaying and prolonging effects."
+    },
+    "ru": {
+      "summary": "Пролекарство ГОМК (агониста ГАМК-B-рецепторов)",
+      "description": "В организме превращается в гамма-гидроксимасляную кислоту (ГОМК) под действием алкогольдегидрогеназы и альдегиддегидрогеназы. Активная форма действует на рецепторы ГОМК и ГАМК-B. Начало и продолжительность действия зависят от активности ферментов печени. Этанол конкурентно подавляет превращение с участием алкогольдегидрогеназы, из-за чего начало действия может непредсказуемо задерживаться, а само действие — удлиняться."
+    }
+  },
+  {
+    "name": "25C-NBOMe",
+    "source": {
+      "summary": "5-HT2A Receptor Agonist (High Potency)",
+      "description": "An N-benzylmethoxy (NBOMe) phenethylamine reported as a partial agonist at 5-HT2A receptors, with very high potency: it is active at microgram doses. Overdose risk is high, and acute toxicity and fatalities are reported."
+    },
+    "ru": {
+      "summary": "Высокоактивный агонист 5-HT2A-рецепторов",
+      "description": "Фенэтиламин ряда N-бензилметокси (NBOMe), описанный как частичный агонист 5-HT2A-рецепторов. Обладает крайне высокой активностью, проявляющейся уже при микрограммовых дозах. Риск передозировки высок; зарегистрированы случаи острой токсичности и летальных исходов."
+    }
+  },
+  {
+    "name": "25I-NBOMe",
+    "source": {
+      "summary": "Full 5-HT2A Receptor Agonist (High Potency)",
+      "description": "An N-benzylmethoxy (NBOMe) phenethylamine that acts as a highly potent full agonist at serotonin 5-HT2A receptors. Its very high 5-HT2A potency is associated with a steep dose-response curve and a narrow margin of safety, with risk of seizures and vasoconstriction that exceeds that of classical psychedelics."
+    },
+    "ru": {
+      "summary": "Высокоактивный полный агонист 5-HT2A-рецепторов",
+      "description": "Фенэтиламин ряда N-бензилметокси (NBOMe), действующий как высокоактивный полный агонист серотониновых 5-HT2A-рецепторов. Очень высокая активность в отношении этих рецепторов связана с крутой зависимостью эффекта от дозы и узким диапазоном безопасности. Риск судорог и сужения сосудов выше, чем у классических психоделиков."
+    }
+  },
+  {
+    "name": "3,4-Methylenedioxyamphetamine",
+    "source": {
+      "summary": "Serotonin-Predominant Monoamine Releasing Agent",
+      "description": "A monoamine releasing agent with strong serotonergic predominance, releasing serotonin, dopamine, and norepinephrine via transporter reversal. Also a direct agonist at 5-HT2A (and 5-HT2B/5-HT2C) receptors; this direct 5-HT2A agonism gives it more pronounced psychedelic effects than MDMA, alongside empathogenic effects from serotonin release."
+    },
+    "ru": {
+      "summary": "Стимулятор высвобождения моноаминов с преобладанием серотонинергического действия",
+      "description": "Стимулирует высвобождение моноаминов с выраженным преобладанием серотонинергического компонента: обращает работу переносчиков серотонина, дофамина и норадреналина. Кроме того, непосредственно активирует 5-HT2A-рецепторы (а также 5-HT2B и 5-HT2C). Именно прямой агонизм 5-HT2A обусловливает более выраженное психоделическое действие по сравнению с MDMA, наряду с эмпатогенными эффектами высвобождения серотонина."
+    }
+  },
+  {
+    "name": "5-APB",
+    "source": {
+      "summary": "Benzofuran Empathogen (Monoamine Releasing Agent)",
+      "description": "A benzofuran analogue that releases serotonin, dopamine, and norepinephrine via transporter reversal, and acts as an agonist at 5-HT2B receptors. Produces empathogenic and mildly psychedelic effects with a profile between MDMA and MDA."
+    },
+    "ru": {
+      "summary": "Эмпатоген бензофуранового ряда (стимулятор высвобождения моноаминов)",
+      "description": "Производное бензофурана, вызывающее высвобождение серотонина, дофамина и норадреналина за счёт обращения работы их переносчиков; также является агонистом 5-HT2B-рецепторов. Вызывает эмпатогенные и умеренные психоделические эффекты, по характеру занимающие промежуточное положение между эффектами MDMA и MDA."
+    }
+  },
+  {
+    "name": "5-Hydroxytryptophan",
+    "source": {
+      "summary": "Serotonin Precursor",
+      "description": "The immediate biosynthetic precursor to serotonin (5-HT). Crosses the blood-brain barrier and is converted to serotonin by aromatic L-amino acid decarboxylase (AADC), bypassing the rate-limiting tryptophan hydroxylase step that gates serotonin synthesis from tryptophan. Increases central serotonin synthesis. Should not be combined with serotonergic agents due to serotonin syndrome risk."
+    },
+    "ru": {
+      "summary": "Предшественник серотонина",
+      "description": "Непосредственный биосинтетический предшественник серотонина (5-HT). Проникает через гематоэнцефалический барьер и превращается в серотонин под действием декарбоксилазы ароматических L-аминокислот (AADC), минуя лимитирующую стадию синтеза серотонина из триптофана, катализируемую триптофангидроксилазой. Усиливает синтез серотонина в ЦНС. Не следует сочетать с серотонинергическими средствами из-за риска серотонинового синдрома."
+    }
+  },
+  {
+    "name": "5-MeO-DMT",
+    "source": {
+      "summary": "Potent 5-HT1A and 5-HT2A Receptor Agonist",
+      "description": "A potent agonist at serotonin 5-HT1A receptors with weaker activity at 5-HT2A (roughly 300-fold 5-HT1A selectivity). The dominant 5-HT1A activation distinguishes it from most classical psychedelics and contributes to its characteristic intense, ego-dissolving effects with relatively less visual distortion. Rapidly metabolized by MAO. The 5-HT1A component may produce cardiovascular effects including hypotension."
+    },
+    "ru": {
+      "summary": "Высокоактивный агонист 5-HT1A- и 5-HT2A-рецепторов",
+      "description": "Высокоактивный агонист серотониновых 5-HT1A-рецепторов, обладающий более слабой активностью в отношении 5-HT2A (селективность к 5-HT1A примерно 300-кратная). Преобладание активации 5-HT1A отличает его от большинства классических психоделиков и способствует характерным интенсивным переживаниям с утратой ощущения собственного «я» и относительно менее выраженными зрительными искажениями. Быстро метаболизируется моноаминоксидазой (МАО). Действие на 5-HT1A может вызывать сердечно-сосудистые эффекты, в том числе снижение артериального давления."
+    }
+  },
+  {
+    "name": "6-APB",
+    "source": {
+      "summary": "Benzofuran Empathogen (Monoamine Releasing Agent)",
+      "description": "A benzofuran analogue of MDA that acts as a serotonin-predominant monoamine releasing agent, releasing serotonin, dopamine, and norepinephrine. Also a potent agonist at 5-HT2B receptors, raising cardiovascular (valvulopathy) safety concerns with repeated use. Produces empathogenic effects similar to MDMA with a longer duration of action."
+    },
+    "ru": {
+      "summary": "Эмпатоген бензофуранового ряда (стимулятор высвобождения моноаминов)",
+      "description": "Бензофурановый аналог MDA, стимулирующий высвобождение серотонина, дофамина и норадреналина с преобладанием серотонинергического действия. Также является высокоактивным агонистом 5-HT2B-рецепторов, что вызывает опасения по поводу сердечно-сосудистой безопасности при повторном употреблении, в частности риска поражения клапанов сердца. Эмпатогенное действие сходно с MDMA, но длится дольше."
+    }
+  },
+  {
+    "name": "7-Hydroxymitragynine",
+    "source": {
+      "summary": "μ-Opioid Receptor Agonist (Kratom Alkaloid)",
+      "description": "Activates μ-opioid receptors, producing analgesia, euphoria, respiratory depression and slowed gastrointestinal transit. It is also what mitragynine becomes: CYP3A isoforms convert mitragynine to 7-OH, and the brain concentrations reached that way account for most or all of mitragynine's opioid-mediated analgesia, while mitragynine itself accumulates far above its own binding affinity without appearing to activate the receptor directly (Kruegel et al.). So kratom's opioid effect runs through a conversion step, and depends on CYP3A activity; 7-OH taken directly does not. In the leaf it is a trace alkaloid: under 0.05% of dry mass, against mitragynine's 1–2%."
+    },
+    "ru": {
+      "summary": "Агонист μ-опиоидных рецепторов (алкалоид кратома)",
+      "description": "Активирует μ-опиоидные рецепторы, вызывая обезболивание, эйфорию, угнетение дыхания и замедление продвижения содержимого по желудочно-кишечному тракту. Образуется также из митрагинина под действием изоферментов CYP3A: достигаемые при этом концентрации 7-OH в мозге объясняют большую часть или всё опиоидное обезболивающее действие митрагинина. Сам митрагинин накапливается в концентрациях, намного превышающих соответствующие его сродству к рецептору, но, по-видимому, непосредственно его не активирует (Kruegel и соавт.). Таким образом, опиоидное действие кратома зависит от стадии превращения и активности CYP3A, в отличие от непосредственно принятого 7-OH. В листьях этот алкалоид содержится в следовых количествах: менее 0,05% сухой массы против 1–2% митрагинина."
+    }
+  },
+  {
+    "name": "Acetaminophen",
+    "source": {
+      "summary": "Centrally-Acting Analgesic and Antipyretic",
+      "description": "Mechanism remains incompletely understood despite widespread use. Weakly inhibits cyclooxygenase, with a relatively greater effect centrally than peripherally, reducing CNS prostaglandin synthesis and producing antipyresis via the hypothalamus. A proposed (but not fully established) additional mechanism involves the metabolite AM404, which may inhibit endocannabinoid (anandamide) reuptake and weakly engage CB1 and TRPV1 receptors; recent evidence also implicates peripheral voltage-gated sodium channel inhibition by AM404. Lacks significant anti-inflammatory activity."
+    },
+    "ru": {
+      "summary": "Анальгетик и жаропонижающее средство центрального действия",
+      "description": "Несмотря на широкое применение, механизм действия изучен не полностью. Слабо ингибирует циклооксигеназу, причём в ЦНС сильнее, чем на периферии. Уменьшает синтез простагландинов в ЦНС и оказывает жаропонижающее действие через гипоталамус. Предполагаемый, но окончательно не установленный дополнительный механизм связан с метаболитом AM404, который может подавлять обратный захват эндоканнабиноида анандамида и слабо воздействовать на CB1- и TRPV1-рецепторы. Новые данные также указывают на ингибирование AM404 периферических потенциалзависимых натриевых каналов. Выраженным противовоспалительным действием не обладает."
+    }
+  },
+  {
+    "name": "Agomelatine",
+    "source": {
+      "summary": "Melatonin Receptor Agonist and 5-HT2C Antagonist",
+      "description": "Agonizes melatonin MT1 and MT2 receptors, resynchronizing circadian rhythms and improving sleep architecture. Simultaneously antagonizes serotonin 5-HT2C receptors, which disinhibits norepinephrine and dopamine release in the prefrontal cortex. This dual mechanism provides antidepressant effects without the sexual dysfunction, weight gain, or discontinuation syndrome associated with serotonin reuptake inhibitors."
+    },
+    "ru": {
+      "summary": "Агонист мелатониновых рецепторов и антагонист 5-HT2C",
+      "description": "Активирует мелатониновые MT1- и MT2-рецепторы, восстанавливая синхронизацию циркадных ритмов и улучшая структуру сна. Одновременно блокирует серотониновые 5-HT2C-рецепторы, снимая торможение высвобождения норадреналина и дофамина в префронтальной коре. Согласно исходному описанию, этот двойной механизм обеспечивает антидепрессивное действие без характерных для ингибиторов обратного захвата серотонина сексуальной дисфункции, увеличения массы тела или синдрома отмены."
+    }
+  },
+  {
+    "name": "Albuterol",
+    "source": {
+      "summary": "β2-Adrenergic Receptor Agonist (Short-Acting Bronchodilator)",
+      "description": "Selectively activates β2-adrenergic receptors on airway smooth muscle, coupling through Gs to stimulate adenylyl cyclase and raise intracellular cAMP. Elevated cAMP activates protein kinase A, which inactivates myosin light chain kinase, lowering myosin light-chain phosphorylation and producing smooth muscle relaxation and bronchodilation. Provides rapid relief of acute bronchospasm (onset ~5-15 minutes). Raised cAMP also inhibits mast cell mediator release and enhances mucociliary clearance."
+    },
+    "ru": {
+      "summary": "Агонист β2-адренорецепторов (бронходилататор короткого действия)",
+      "description": "Избирательно активирует β2-адренорецепторы гладких мышц дыхательных путей, через белок Gs стимулируя аденилатциклазу и увеличивая внутриклеточную концентрацию цАМФ. Повышение цАМФ активирует протеинкиназу A, которая инактивирует киназу лёгких цепей миозина, снижает фосфорилирование этих цепей и вызывает расслабление гладких мышц и расширение бронхов. Быстро облегчает острый бронхоспазм (начало действия примерно через 5–15 минут). Повышение цАМФ также подавляет высвобождение медиаторов тучными клетками и усиливает мукоцилиарный клиренс."
+    }
+  },
+  {
+    "name": "Alcohol",
+    "source": {
+      "summary": "Non-Selective CNS Depressant (GABAergic/Anti-Glutamatergic)",
+      "description": "Produces CNS depression through multiple mechanisms: positive allosteric modulation of GABA-A receptors, inhibition of NMDA glutamate receptors, enhancement of glycine receptor function, inhibition of voltage-gated calcium channels, and potentiation of 5-HT3 receptors. Acute exposure increases dopamine release in the mesolimbic pathway. Chronic use leads to GABA-A downregulation and NMDA receptor upregulation, causing excitotoxic withdrawal."
+    },
+    "ru": {
+      "summary": "Неселективное средство, угнетающее ЦНС (ГАМКергическое и антиглутаматергическое действие)",
+      "description": "Угнетает ЦНС посредством нескольких механизмов: положительной аллостерической модуляции ГАМК-A-рецепторов, ингибирования глутаматных NMDA-рецепторов, усиления функции глициновых рецепторов, ингибирования потенциалзависимых кальциевых каналов и усиления действия 5-HT3-рецепторов. При остром воздействии повышается высвобождение дофамина в мезолимбическом пути. При хроническом употреблении снижается экспрессия ГАМК-A-рецепторов и увеличивается экспрессия NMDA-рецепторов, что обусловливает эксайтотоксические явления при отмене."
+    }
+  },
+  {
+    "name": "Alpha-GPC",
+    "source": {
+      "summary": "Cholinergic Precursor",
+      "description": "A choline-containing phospholipid and acetylcholine precursor. Crosses the blood-brain barrier and supplies free choline for central acetylcholine synthesis, and glycerophosphate for membrane phospholipid synthesis. Supports cholinergic neurotransmission, which is involved in memory formation, attention, and learning."
+    },
+    "ru": {
+      "summary": "Предшественник ацетилхолина",
+      "description": "Холинсодержащий фосфолипид и предшественник ацетилхолина. Проникает через гематоэнцефалический барьер и служит источником свободного холина для синтеза ацетилхолина в ЦНС, а также глицерофосфата для синтеза мембранных фосфолипидов. Поддерживает холинергическую нейропередачу, участвующую в формировании памяти, внимании и обучении."
+    }
+  },
+  {
+    "name": "Alprazolam",
+    "source": {
+      "summary": "GABA-A Positive Allosteric Modulator",
+      "description": "Binds the benzodiazepine site of the GABA-A receptor and potentiates GABA-mediated chloride conductance, increasing neuronal inhibition. High potency and rapid onset give it strong anxiolytic and panic-suppressing effects with marked sedation. It enhances GABA already present rather than directly gating the channel; tolerance and a pronounced withdrawal syndrome develop with sustained use."
+    },
+    "ru": {
+      "summary": "Положительный аллостерический модулятор ГАМК-A-рецепторов",
+      "description": "Связывается с бензодиазепиновым участком ГАМК-A-рецептора и усиливает обусловленную ГАМК проводимость для ионов хлора, усиливая торможение нейронов. Высокая активность и быстрое начало действия обусловливают выраженное противотревожное и противопаническое действие с заметной седацией. Усиливает действие уже присутствующей ГАМК, а не открывает канал непосредственно. При длительном применении развиваются толерантность и выраженный синдром отмены."
+    }
+  },
+  {
+    "name": "Amoxicillin",
+    "source": {
+      "summary": "β-Lactam Antibiotic (Cell Wall Synthesis Inhibitor)",
+      "description": "Binds penicillin-binding proteins (PBPs) on the bacterial cytoplasmic membrane, inhibiting transpeptidation, the final cross-linking step of peptidoglycan (cell wall) synthesis. The weakened cell wall undergoes osmotic lysis, producing bactericidal killing of susceptible organisms. Inactivated by bacterial β-lactamases, which is overcome by combining with the β-lactamase inhibitor clavulanate."
+    },
+    "ru": {
+      "summary": "β-Лактамный антибиотик (ингибитор синтеза клеточной стенки)",
+      "description": "Связывается с пенициллинсвязывающими белками (PBP) на цитоплазматической мембране бактерий, ингибируя транспептидацию — конечную стадию образования поперечных связей при синтезе пептидогликана клеточной стенки. Ослабленная стенка подвергается осмотическому лизису, что приводит к гибели чувствительных микроорганизмов. Инактивируется бактериальными β-лактамазами; этот механизм устойчивости преодолевают сочетанием с ингибитором β-лактамаз клавуланатом."
+    }
+  },
+  {
+    "name": "Amphetamine",
+    "source": {
+      "summary": "Catecholamine-Releasing Agent",
+      "description": "A substrate-type releasing agent: it enters catecholaminergic neurons through NET and DAT and triggers reverse transport, dumping norepinephrine and dopamine into the synapse. In rat synaptosomes norepinephrine release is most potent, dopamine close behind, and serotonin release is very weak (present but near-SERT-sparing), making amphetamine more catecholamine-selective than methamphetamine. It additionally agonizes TAAR1 and acts at VMAT2 to redistribute vesicular monoamines into the cytosol."
+    },
+    "ru": {
+      "summary": "Стимулятор высвобождения катехоламинов",
+      "description": "Действует как субстрат переносчиков NET и DAT: проникает через них в катехоламинергические нейроны и вызывает обратный транспорт, высвобождая норадреналин и дофамин в синаптическую щель. В синаптосомах крыс наиболее выражено высвобождение норадреналина, несколько слабее — дофамина, а высвобождение серотонина крайне слабое (присутствует, но переносчик SERT почти не затрагивается). Поэтому амфетамин более селективен к катехоламинам, чем метамфетамин. Дополнительно активирует TAAR1 и воздействует на VMAT2, перераспределяя везикулярные моноамины в цитозоль."
+    }
+  },
+  {
+    "name": "Aripiprazole",
+    "source": {
+      "summary": "Dopamine D2 Partial Agonist and Serotonin Modulator",
+      "description": "A partial agonist at dopamine D2 receptors, acting as a functional antagonist in hyperdopaminergic states (mesolimbic pathway) and a functional agonist in hypodopaminergic states (mesocortical pathway). This 'dopamine stabilizer' mechanism reduces positive symptoms while potentially improving negative symptoms and cognition. Also a partial agonist at 5-HT1A and an antagonist at 5-HT2A receptors."
+    },
+    "ru": {
+      "summary": "Частичный агонист дофаминовых D2-рецепторов и модулятор серотониновых рецепторов",
+      "description": "Частичный агонист дофаминовых D2-рецепторов, действующий как функциональный антагонист при избытке дофаминергической активности (мезолимбический путь) и функциональный агонист при её недостатке (мезокортикальный путь). Такой механизм «стабилизации дофамина» уменьшает продуктивную симптоматику и потенциально улучшает негативные симптомы и когнитивные функции. Также является частичным агонистом 5-HT1A и антагонистом 5-HT2A."
+    }
+  },
+  {
+    "name": "Armodafinil",
+    "source": {
+      "summary": "Wakefulness-Promoting Agent (R-Enantiomer of Modafinil)",
+      "description": "The R-enantiomer of modafinil, with the same mechanism: weak inhibition of the dopamine transporter (DAT) as the only well-validated direct target, with downstream activation of orexin/hypocretin neurons and increased histamine release driving wakefulness. Has a longer effective half-life than racemic modafinil, providing more sustained wakefulness-promoting effects throughout the day."
+    },
+    "ru": {
+      "summary": "Средство, поддерживающее бодрствование (R-энантиомер модафинила)",
+      "description": "R-энантиомер модафинила с тем же механизмом действия: слабое ингибирование переносчика дофамина (DAT) — единственная хорошо подтверждённая непосредственная мишень. Последующая активация орексиновых (гипокретиновых) нейронов и усиление высвобождения гистамина поддерживают бодрствование. Эффективный период полувыведения дольше, чем у рацемического модафинила, благодаря чему действие сохраняется дольше в течение дня."
+    }
+  },
+  {
+    "name": "Aspirin",
+    "source": {
+      "summary": "Irreversible Cyclooxygenase (COX) Inhibitor",
+      "description": "Irreversibly inhibits cyclooxygenase enzymes by acetylating a serine residue in the active site. COX-1 inhibition in platelets prevents thromboxane A2 synthesis, irreversibly blocking platelet aggregation for the platelet's lifetime (7-10 days). COX-2 inhibition reduces prostaglandin synthesis, providing anti-inflammatory, analgesic, and antipyretic effects. The irreversible (covalent acetylation) mechanism is pharmacologically distinctive among NSAIDs."
+    },
+    "ru": {
+      "summary": "Необратимый ингибитор циклооксигеназы (ЦОГ)",
+      "description": "Необратимо ингибирует циклооксигеназы, ацетилируя остаток серина в активном центре. Ингибирование ЦОГ-1 в тромбоцитах препятствует синтезу тромбоксана A2, необратимо подавляя агрегацию тромбоцитов на весь срок их жизни (7–10 дней). Ингибирование ЦОГ-2 снижает синтез простагландинов, обеспечивая противовоспалительное, обезболивающее и жаропонижающее действие. Необратимый механизм (ковалентное ацетилирование) фармакологически отличает аспирин от других НПВП."
+    }
+  },
+  {
+    "name": "Atomoxetine",
+    "source": {
+      "summary": "Selective Norepinephrine Reuptake Inhibitor (NRI)",
+      "description": "Selectively inhibits the norepinephrine transporter (NET), increasing synaptic norepinephrine. In the prefrontal cortex, where dopamine is also cleared by NET due to low DAT density, NET inhibition indirectly raises both norepinephrine and dopamine. This enhances attention and executive function without dopamine release in the nucleus accumbens, resulting in minimal abuse potential."
+    },
+    "ru": {
+      "summary": "Селективный ингибитор обратного захвата норадреналина",
+      "description": "Избирательно ингибирует переносчик норадреналина (NET), повышая его синаптическую концентрацию. В префронтальной коре, где из-за низкой плотности DAT дофамин также удаляется посредством NET, ингибирование NET косвенно повышает концентрации обоих нейромедиаторов. Это улучшает внимание и исполнительные функции без высвобождения дофамина в прилежащем ядре, что обусловливает низкий потенциал злоупотребления."
+    }
+  },
+  {
+    "name": "Azithromycin",
+    "source": {
+      "summary": "Macrolide Antibiotic (Protein Synthesis Inhibitor)",
+      "description": "Binds the 50S ribosomal subunit at the polypeptide exit tunnel, blocking translocation of peptidyl-tRNA and thereby inhibiting bacterial protein synthesis. Bacteriostatic at typical concentrations. Has a very long tissue half-life and accumulates within phagocytes, which transport it to sites of infection. Also exhibits anti-inflammatory and immunomodulatory properties."
+    },
+    "ru": {
+      "summary": "Макролидный антибиотик (ингибитор синтеза белка)",
+      "description": "Связывается с 50S-субъединицей рибосомы в области туннеля выхода полипептида, блокируя транслокацию пептидил-тРНК и тем самым подавляя синтез бактериального белка. При обычных концентрациях действует бактериостатически. Имеет очень длительный период полувыведения из тканей и накапливается в фагоцитах, которые доставляют его к очагам инфекции. Также обладает противовоспалительными и иммуномодулирующими свойствами."
+    }
+  },
+  {
+    "name": "Baclofen",
+    "source": {
+      "summary": "Selective GABA-B Receptor Agonist",
+      "description": "Selectively activates GABA-B receptors, Gi/Go-coupled GPCRs that lower neuronal excitability by opening potassium channels and inhibiting voltage-gated calcium channels. Produces antispasticity/muscle relaxation by reducing excitatory transmission at spinal motoneurons. Unlike benzodiazepines and barbiturates, has no action at GABA-A receptors."
+    },
+    "ru": {
+      "summary": "Селективный агонист ГАМК-B-рецепторов",
+      "description": "Избирательно активирует ГАМК-B-рецепторы, сопряжённые с белками Gi/Go. Они снижают возбудимость нейронов, открывая калиевые каналы и ингибируя потенциалзависимые кальциевые каналы. Уменьшает спастичность и расслабляет мышцы за счёт снижения возбуждающей передачи на мотонейроны спинного мозга. В отличие от бензодиазепинов и барбитуратов, не действует на ГАМК-A-рецепторы."
+    }
+  },
+  {
+    "name": "Brexpiprazole",
+    "source": {
+      "summary": "Serotonin-Dopamine Activity Modulator (D2 Partial Agonist)",
+      "description": "A partial agonist at dopamine D2 and serotonin 5-HT1A receptors and an antagonist at 5-HT2A receptors. Relative to aripiprazole, has lower intrinsic activity at D2 (more antagonist-like) and stronger 5-HT1A partial agonism, which may reduce akathisia and improve tolerability."
+    },
+    "ru": {
+      "summary": "Модулятор серотониновой и дофаминовой активности (частичный агонист D2)",
+      "description": "Частичный агонист дофаминовых D2- и серотониновых 5-HT1A-рецепторов, антагонист 5-HT2A. По сравнению с арипипразолом обладает меньшей внутренней активностью в отношении D2 (действие ближе к антагонизму) и более выраженным частичным агонизмом 5-HT1A, что может уменьшать акатизию и улучшать переносимость."
+    }
+  },
+  {
+    "name": "Buprenorphine",
+    "source": {
+      "summary": "Partial μ-Opioid Agonist and κ-Opioid Antagonist",
+      "description": "A high-affinity partial agonist at μ-opioid receptors (MOR), producing submaximal receptor activation even at full occupancy. This creates a ceiling effect for respiratory depression while providing effective analgesia and withdrawal relief. Also antagonizes κ-opioid receptors (KOR), which may contribute to antidepressant and anti-dysphoric effects. Slow receptor dissociation contributes to its long duration of action."
+    },
+    "ru": {
+      "summary": "Частичный агонист μ-опиоидных рецепторов и антагонист κ-опиоидных рецепторов",
+      "description": "Частичный агонист μ-опиоидных рецепторов (MOR) с высоким сродством, вызывающий неполную активацию рецепторов даже при их полном связывании. Это создаёт эффект потолка для угнетения дыхания, одновременно обеспечивая обезболивание и облегчение синдрома отмены. Также блокирует κ-опиоидные рецепторы (KOR), что может способствовать антидепрессивному и антидисфорическому действию. Медленное отделение от рецепторов способствует длительному действию."
+    }
+  },
+  {
+    "name": "Bupropion",
+    "source": {
+      "summary": "Norepinephrine-Dopamine Reuptake Inhibitor (NDRI)",
+      "description": "Inhibits the reuptake of norepinephrine (NET) and dopamine (DAT), increasing their synaptic availability. Unlike most antidepressants, has minimal effect on serotonin and does not cause sexual dysfunction or weight gain. Also acts as a non-competitive antagonist at nicotinic acetylcholine receptors, contributing to efficacy in smoking cessation. The active metabolite hydroxybupropion has a longer half-life and contributes significantly to clinical effects."
+    },
+    "ru": {
+      "summary": "Ингибитор обратного захвата норадреналина и дофамина",
+      "description": "Подавляет обратный захват норадреналина (NET) и дофамина (DAT), повышая их доступность в синапсах. В отличие от большинства антидепрессантов, оказывает минимальное влияние на серотонин; согласно исходному описанию, не вызывает сексуальной дисфункции или увеличения массы тела. Также является неконкурентным антагонистом никотиновых ацетилхолиновых рецепторов, что способствует эффективности при отказе от курения. Активный метаболит гидроксибупропион имеет более длительный период полувыведения и вносит существенный вклад в клинические эффекты."
+    }
+  },
+  {
+    "name": "CBD",
+    "source": {
+      "summary": "Multimodal Modulator (Non-Intoxicating Cannabinoid)",
+      "description": "Does not directly activate CB1 or CB2 receptors at physiological concentrations. Acts as a negative allosteric modulator of CB1, reducing the efficacy of orthosteric agonists such as THC and 2-AG. Agonist at 5-HT1A (anxiolytic), TRPV1 vanilloid channels (analgesic/antipsychotic-linked), and PPARγ nuclear receptors (anti-inflammatory). Inhibits fatty acid amide hydrolase (FAAH), raising endogenous anandamide. Antagonizes the orphan receptor GPR55."
+    },
+    "ru": {
+      "summary": "Мультимодальный модулятор (каннабиноид без опьяняющего действия)",
+      "description": "При физиологических концентрациях непосредственно не активирует CB1- и CB2-рецепторы. Действует как отрицательный аллостерический модулятор CB1, снижая эффективность ортостерических агонистов, таких как THC и 2-AG. Активирует 5-HT1A (противотревожное действие), ванилоидные каналы TRPV1 (связанные с обезболиванием и антипсихотическим действием) и ядерные рецепторы PPARγ (противовоспалительное действие). Ингибирует гидролазу амидов жирных кислот (FAAH), повышая уровень эндогенного анандамида. Блокирует орфанный рецептор GPR55."
+    }
+  },
+  {
+    "name": "CDP-Choline",
+    "source": {
+      "summary": "Cholinergic Precursor and Membrane Phospholipid Source",
+      "description": "An endogenous intermediate in phosphatidylcholine synthesis. Supplies both choline (for acetylcholine synthesis) and cytidine (converted to uridine, which supports synaptic membrane phospholipid formation via the Kennedy pathway). Chronic exposure is associated with modest, indirect increases in striatal dopamine receptor density and dopamine release, in addition to cholinergic effects. Supports neuronal membrane integrity and repair."
+    },
+    "ru": {
+      "summary": "Предшественник ацетилхолина и источник мембранных фосфолипидов",
+      "description": "Эндогенный промежуточный продукт синтеза фосфатидилхолина. Служит источником холина для синтеза ацетилхолина и цитидина, превращающегося в уридин, который поддерживает образование фосфолипидов синаптических мембран по пути Кеннеди. Помимо холинергического действия, при длительном воздействии наблюдается умеренное косвенное увеличение плотности дофаминовых рецепторов в полосатом теле и высвобождения дофамина. Поддерживает целостность и восстановление мембран нейронов."
+    }
+  },
+  {
+    "name": "Caffeine",
+    "source": {
+      "summary": "Non-Selective Adenosine Receptor Antagonist",
+      "description": "Competitively antagonizes adenosine A1 and A2A receptors. Adenosine normally promotes sleep and suppresses arousal; blocking its receptors increases wakefulness and alertness. A2A antagonism in the striatum indirectly enhances dopaminergic signaling. At supratherapeutic doses it also inhibits phosphodiesterases (raising intracellular cAMP), but this effect is minor at normal dietary doses."
+    },
+    "ru": {
+      "summary": "Неселективный антагонист аденозиновых рецепторов",
+      "description": "Конкурентно блокирует аденозиновые A1- и A2A-рецепторы. Аденозин в норме способствует сну и подавляет бодрствование; блокирование его рецепторов повышает бодрость и внимание. Антагонизм A2A в полосатом теле косвенно усиливает дофаминергическую сигнализацию. При дозах выше терапевтических также ингибирует фосфодиэстеразы, повышая внутриклеточный уровень цАМФ, однако при обычном пищевом употреблении этот эффект незначителен."
+    }
+  },
+  {
+    "name": "Cannabis",
+    "source": {
+      "summary": "Cannabinoid Mixture: Partial CB1 Agonism (THC)",
+      "description": "A plant, not a molecule. THC is the partial agonist at CB1 receptors responsible for intoxication; CB1 sits presynaptically throughout the cortex, hippocampus and basal ganglia, where its activation dampens neurotransmitter release. CBD is not intoxicating and behaves as a negative allosteric modulator at CB1, blunting some THC effects. Cultivars differ severalfold in THC:CBD ratio and in the minor cannabinoids and terpenes alongside them, so the same weight of two flowers is not the same exposure."
+    },
+    "ru": {
+      "summary": "Смесь каннабиноидов: частичный агонизм CB1 (THC)",
+      "description": "Это растение, а не отдельная молекула. THC — частичный агонист CB1-рецепторов, ответственный за опьяняющее действие. CB1 располагаются пресинаптически в коре, гиппокампе и базальных ганглиях; их активация подавляет высвобождение нейромедиаторов. CBD не вызывает опьянения и действует как отрицательный аллостерический модулятор CB1, ослабляя некоторые эффекты THC. Сорта в несколько раз различаются по соотношению THC и CBD, а также по содержанию второстепенных каннабиноидов и терпенов; поэтому одинаковая масса соцветий разных сортов не означает одинакового воздействия."
+    }
+  },
+  {
+    "name": "Carbamazepine",
+    "source": {
+      "summary": "Voltage-Gated Sodium Channel Blocker",
+      "description": "Primarily blocks voltage-gated sodium channels by binding their inactivated state, reducing sustained repetitive firing and limiting seizure spread; reduced glutamate release follows secondarily from this sodium-channel blockade. Has additional minor effects on adenosine receptors and voltage-gated calcium channels. The active metabolite carbamazepine-10,11-epoxide contributes to both therapeutic and adverse effects."
+    },
+    "ru": {
+      "summary": "Блокатор потенциалзависимых натриевых каналов",
+      "description": "Преимущественно блокирует потенциалзависимые натриевые каналы, связываясь с ними в инактивированном состоянии, уменьшая устойчивую повторную импульсацию нейронов и ограничивая распространение судорожной активности. Снижение высвобождения глутамата вторично по отношению к этой блокаде. Дополнительно оказывает слабое действие на аденозиновые рецепторы и потенциалзависимые кальциевые каналы. Активный метаболит карбамазепин-10,11-эпоксид участвует как в терапевтических, так и в нежелательных эффектах."
+    }
+  },
+  {
+    "name": "Cariprazine",
+    "source": {
+      "summary": "D3-Preferring Dopamine Partial Agonist",
+      "description": "Partial agonist at dopamine D3 and D2 receptors with preferential affinity for D3 (roughly 5- to 10-fold). D3 occupancy in the mesolimbic pathway may particularly benefit negative symptoms, cognitive deficits, and anhedonia. Also a partial agonist at 5-HT1A and an antagonist at 5-HT2B (high affinity) and 5-HT2A receptors. An active metabolite has a very long half-life."
+    },
+    "ru": {
+      "summary": "Частичный агонист дофаминовых рецепторов с преимущественным сродством к D3",
+      "description": "Частичный агонист дофаминовых D3- и D2-рецепторов, с преимущественным сродством к D3 (примерно в 5–10 раз). Связывание D3-рецепторов в мезолимбическом пути может быть особенно полезным при негативных симптомах, когнитивных нарушениях и ангедонии. Также является частичным агонистом 5-HT1A и антагонистом 5-HT2B (высокое сродство) и 5-HT2A. Один из активных метаболитов имеет очень длительный период полувыведения."
+    }
+  },
+  {
+    "name": "Carisoprodol",
+    "source": {
+      "summary": "GABA-A Modulator (via Meprobamate Metabolite)",
+      "description": "A carbamate muscle relaxant that is partly metabolized to meprobamate, itself a positive allosteric modulator at GABA-A receptors with barbiturate-like activity. The parent compound also acts directly at GABA-A receptors, allosterically potentiating and, at higher concentrations, directly gating the channel in a barbiturate-like manner (blocked by bemegride but not flumazenil) via a site distinct from the benzodiazepine, barbiturate, and neurosteroid sites; this direct action is partly independent of meprobamate. Produces muscle relaxation, sedation, and anxiolysis. The meprobamate metabolite has a long half-life and contributes to dependence potential."
+    },
+    "ru": {
+      "summary": "Модулятор ГАМК-A-рецепторов (в том числе через метаболит мепробамат)",
+      "description": "Миорелаксант карбаматного ряда, частично метаболизирующийся до мепробамата — положительного аллостерического модулятора ГАМК-A-рецепторов с барбитуратоподобным действием. Исходное вещество также непосредственно воздействует на ГАМК-A-рецепторы, аллостерически усиливая их функцию, а при более высоких концентрациях открывая канал подобно барбитуратам (действие блокируется бемегридом, но не флумазенилом) через участок, отличный от бензодиазепинового, барбитуратного и нейростероидного. Это прямое действие частично не зависит от мепробамата. Вызывает расслабление мышц, седацию и противотревожное действие. Длительный период полувыведения мепробамата способствует риску зависимости."
+    }
+  },
+  {
+    "name": "Carvedilol",
+    "source": {
+      "summary": "Non-Selective β-Blocker with α1 Antagonism and Antioxidant Properties",
+      "description": "Blocks β1-, β2-, and α1-adrenergic receptors, combining cardiac output reduction with arterial vasodilation. The α1 blockade produces direct vasodilation, distinguishing it from pure β-blockers. Also exhibits antioxidant and anti-proliferative properties that may contribute additional cardiovascular protection beyond blood-pressure lowering."
+    },
+    "ru": {
+      "summary": "Неселективный β-адреноблокатор с α1-антагонизмом и антиоксидантными свойствами",
+      "description": "Блокирует β1-, β2- и α1-адренорецепторы, сочетая снижение сердечного выброса с расширением артерий. Блокада α1 вызывает непосредственное расширение сосудов, что отличает карведилол от чистых β-адреноблокаторов. Также обладает антиоксидантными и антипролиферативными свойствами, которые могут дополнительно защищать сердечно-сосудистую систему помимо снижения артериального давления."
+    }
+  },
+  {
+    "name": "Celecoxib",
+    "source": {
+      "summary": "Selective COX-2 Inhibitor",
+      "description": "Selectively inhibits cyclooxygenase-2 (COX-2), the inducible isoform upregulated during inflammation, while relatively sparing constitutive COX-1 in the gastric mucosa and platelets. This selectivity reduces gastrointestinal bleeding risk compared to non-selective NSAIDs but does not provide antiplatelet effects. COX-2 selectivity may increase cardiovascular thromboembolic risk."
+    },
+    "ru": {
+      "summary": "Селективный ингибитор ЦОГ-2",
+      "description": "Избирательно ингибирует циклооксигеназу-2 (ЦОГ-2), индуцируемую изоформу, экспрессия которой повышается при воспалении, относительно мало воздействуя на конститутивную ЦОГ-1 в слизистой оболочке желудка и тромбоцитах. Такая селективность снижает риск желудочно-кишечного кровотечения по сравнению с неселективными НПВП, но не обеспечивает антиагрегантного действия. Селективность к ЦОГ-2 может повышать риск сердечно-сосудистых тромбоэмболических осложнений."
+    }
+  }
+]
