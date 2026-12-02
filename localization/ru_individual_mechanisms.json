@@ -383,5 +383,368 @@
       "summary": "Селективный ингибитор ЦОГ-2",
       "description": "Избирательно ингибирует циклооксигеназу-2 (ЦОГ-2), индуцируемую изоформу, экспрессия которой повышается при воспалении, относительно мало воздействуя на конститутивную ЦОГ-1 в слизистой оболочке желудка и тромбоцитах. Такая селективность снижает риск желудочно-кишечного кровотечения по сравнению с неселективными НПВП, но не обеспечивает антиагрегантного действия. Селективность к ЦОГ-2 может повышать риск сердечно-сосудистых тромбоэмболических осложнений."
     }
+  },
+  {
+    "name": "Clonidine",
+    "source": {
+      "summary": "α2-Adrenergic Receptor Agonist",
+      "description": "Activates presynaptic α2-adrenergic receptors in the locus coeruleus and brainstem, reducing norepinephrine release and sympathetic outflow, which decreases heart rate, blood pressure, and peripheral vascular resistance. In opioid and alcohol withdrawal, it dampens the noradrenergic hyperactivity responsible for anxiety, tachycardia, and diaphoresis. Also has activity at imidazoline I1 receptors."
+    },
+    "ru": {
+      "summary": "Агонист α2-адренорецепторов",
+      "description": "Активирует пресинаптические α2-адренорецепторы голубого пятна и ствола мозга, уменьшая высвобождение норадреналина и симпатическую импульсацию. В результате снижаются частота сердечных сокращений, артериальное давление и периферическое сосудистое сопротивление. При отмене опиоидов и алкоголя ослабляет чрезмерную норадренергическую активность, ответственную за тревогу, тахикардию и потливость. Также действует на имидазолиновые I1-рецепторы."
+    }
+  },
+  {
+    "name": "Clozapine",
+    "source": {
+      "summary": "Multi-Receptor Antagonist (Atypical Antipsychotic)",
+      "description": "Distinguished by high 5-HT2A affinity relative to D2, with uniquely rapid D2 dissociation ('fast-off' theory). Has significant affinity for D1, D3, D4, muscarinic M1/M4, histamine H1, and α1/α2-adrenergic receptors. This broad receptor profile underlies its efficacy in treatment-resistant schizophrenia. Risk of agranulocytosis necessitates blood monitoring."
+    },
+    "ru": {
+      "summary": "Антагонист нескольких типов рецепторов (атипичный антипсихотик)",
+      "description": "Отличается высоким сродством к 5-HT2A по сравнению с D2 и исключительно быстрым отделением от D2-рецепторов (теория быстрого отсоединения). Обладает значительным сродством к D1, D3, D4, мускариновым M1/M4, гистаминовым H1 и α1/α2-адренорецепторам. Такой широкий рецепторный профиль лежит в основе эффективности при резистентной шизофрении. Риск агранулоцитоза требует контроля показателей крови."
+    }
+  },
+  {
+    "name": "Cocaine",
+    "source": {
+      "summary": "Triple Monoamine Reuptake Inhibitor",
+      "description": "Blocks the dopamine (DAT), norepinephrine (NET), and serotonin (SERT) transporters, preventing reuptake and increasing synaptic monoamine levels. Unlike amphetamines, it inhibits reuptake without reversing transporter function or releasing stored neurotransmitters. The rapid onset and short duration of DAT blockade contribute to its high addiction potential. Also blocks voltage-gated sodium channels, producing local anesthetic effects."
+    },
+    "ru": {
+      "summary": "Ингибитор обратного захвата трёх моноаминов",
+      "description": "Блокирует переносчики дофамина (DAT), норадреналина (NET) и серотонина (SERT), препятствуя обратному захвату и повышая синаптические концентрации моноаминов. В отличие от амфетаминов, не обращает работу переносчиков и не высвобождает накопленные нейромедиаторы. Быстрое начало и короткая продолжительность блокады DAT способствуют высокому риску зависимости. Также блокирует потенциалзависимые натриевые каналы, оказывая местноанестезирующее действие."
+    }
+  },
+  {
+    "name": "Codeine",
+    "source": {
+      "summary": "Prodrug → Morphine (CYP2D6-Dependent Opioid)",
+      "description": "A prodrug metabolized to morphine by cytochrome P450 enzyme CYP2D6. Has very weak intrinsic affinity for μ-opioid receptors; analgesic and antitussive effects depend on conversion to morphine. CYP2D6 polymorphisms strongly affect response: poor metabolizers get little benefit, while ultra-rapid metabolizers may reach dangerous opioid levels."
+    },
+    "ru": {
+      "summary": "Пролекарство морфина (опиоид, зависимый от CYP2D6)",
+      "description": "Метаболизируется до морфина ферментом цитохрома P450 CYP2D6. Сам кодеин обладает очень слабым сродством к μ-опиоидным рецепторам; его обезболивающее и противокашлевое действие зависит от превращения в морфин. Генетические варианты CYP2D6 существенно влияют на ответ: у медленных метаболизаторов эффект слабый, а у сверхбыстрых могут достигаться опасные концентрации опиоидов."
+    }
+  },
+  {
+    "name": "DMT",
+    "source": {
+      "summary": "Serotonin 5-HT2A Agonist and Sigma-1 Receptor Agonist",
+      "description": "Acts as an agonist at serotonin 5-HT2A receptors (the primary psychedelic mechanism) and also activates sigma-1 receptors, which may modulate ion channels, ER stress responses, and neuroplasticity. Also interacts with trace amine-associated receptors. Rapidly metabolized by monoamine oxidase (MAO), so oral activity requires an MAO inhibitor (as in ayahuasca)."
+    },
+    "ru": {
+      "summary": "Агонист серотониновых 5-HT2A- и σ1-рецепторов",
+      "description": "Активирует серотониновые 5-HT2A-рецепторы, что составляет основной механизм психоделического действия, а также σ1-рецепторы, которые могут модулировать ионные каналы, реакции на стресс эндоплазматического ретикулума и нейропластичность. Также взаимодействует с рецепторами, ассоциированными со следовыми аминами. Быстро метаболизируется моноаминоксидазой (МАО), поэтому при обычном пероральном приёме его активность ограничена этим метаболизмом; в оригинале в качестве примера изменения этого процесса приводится аяуаска."
+    }
+  },
+  {
+    "name": "Delta-8-THC",
+    "source": {
+      "summary": "Cannabinoid CB1 Partial Agonist (Lower Potency)",
+      "description": "A positional isomer of Δ9-THC with the ring double bond at the 8-carbon rather than the 9-carbon position. Acts as a CB1 partial agonist with lower binding affinity than Δ9-THC, producing qualitatively similar but generally milder psychoactive effects (euphoria, relaxation, altered perception). Also a weak CB2 partial agonist."
+    },
+    "ru": {
+      "summary": "Частичный агонист каннабиноидных CB1-рецепторов (меньшая активность)",
+      "description": "Позиционный изомер Δ9-THC, у которого двойная связь в кольце находится у восьмого, а не девятого атома углерода. Действует как частичный агонист CB1 с меньшим сродством, чем Δ9-THC, вызывая качественно сходные, но обычно менее выраженные психоактивные эффекты: эйфорию, расслабление и изменение восприятия. Также является слабым частичным агонистом CB2."
+    }
+  },
+  {
+    "name": "Dextromethorphan",
+    "source": {
+      "summary": "NMDA Antagonist, Sigma-1 Agonist, and Serotonin Reuptake Inhibitor",
+      "description": "Produces dose-dependent effects through multiple targets. At therapeutic antitussive doses, acts primarily as a sigma-1 receptor agonist in brainstem cough centers. At higher (recreational) doses, the metabolite dextrorphan acts as an NMDA antagonist producing dissociative effects. The parent compound also inhibits serotonin reuptake (SERT), a basis for serotonin-syndrome risk with serotonergic drugs, and weakly activates μ-opioid receptors. CYP2D6 polymorphisms significantly affect metabolism and experience."
+    },
+    "ru": {
+      "summary": "Антагонист NMDA-рецепторов, агонист σ1-рецепторов и ингибитор обратного захвата серотонина",
+      "description": "Оказывает дозозависимое действие через несколько мишеней. При терапевтическом противокашлевом применении действует преимущественно как агонист σ1-рецепторов в кашлевых центрах ствола мозга. При более высоких дозах метаболит декстрорфан блокирует NMDA-рецепторы, вызывая диссоциативные эффекты. Исходное вещество также подавляет обратный захват серотонина (SERT), что лежит в основе риска серотонинового синдрома при сочетании с серотонинергическими препаратами, и слабо активирует μ-опиоидные рецепторы. Генетические варианты CYP2D6 существенно влияют на метаболизм и характер действия."
+    }
+  },
+  {
+    "name": "Diazepam",
+    "source": {
+      "summary": "GABA-A Positive Allosteric Modulator",
+      "description": "Binds the benzodiazepine site of the GABA-A receptor and enhances the inhibitory effect of GABA, increasing the frequency of chloride-channel opening and neuronal hyperpolarization. This produces anxiolytic, sedative, muscle-relaxant, and anticonvulsant effects. It only potentiates GABA already present rather than opening the channel itself, which is why it is comparatively safe in isolated overdose but dangerous combined with other CNS depressants."
+    },
+    "ru": {
+      "summary": "Положительный аллостерический модулятор ГАМК-A-рецепторов",
+      "description": "Связывается с бензодиазепиновым участком ГАМК-A-рецептора и усиливает тормозное действие ГАМК, повышая частоту открытия хлоридных каналов и гиперполяризацию нейронов. Это обеспечивает противотревожное, седативное, миорелаксирующее и противосудорожное действие. Усиливает действие уже присутствующей ГАМК, а не открывает канал непосредственно. Этим объясняется сравнительно меньшая опасность изолированной передозировки, однако сочетание с другими средствами, угнетающими ЦНС, опасно."
+    }
+  },
+  {
+    "name": "Estradiol",
+    "source": {
+      "summary": "Estrogen Receptor Agonist (ERα / ERβ)",
+      "description": "The principal endogenous estrogen. It activates both estrogen receptor subtypes with similar preference; the subtypes sit in different tissues, which could contribute to tissue-selective action (Kuiper 1997). An injected ester is a prodrug released from its oil depot: enzymatic hydrolysis splits the valerate into 17β-estradiol and its fatty acid, handled thereafter as estradiol is after injection (Düsterberg 1985). The depot sets the time course: the cypionate peaks later and lasts longer than the valerate (Oriowo 1980); subcutaneous and intramuscular cypionate give similar exposure (Sierra-Ramírez 2011). Swallowed valerate is mostly lost to first-pass metabolism (Düsterberg 1985)."
+    },
+    "ru": {
+      "summary": "Агонист эстрогеновых рецепторов ERα и ERβ",
+      "description": "Основной эндогенный эстроген. Активирует оба подтипа эстрогеновых рецепторов с близкой избирательностью; различное распределение подтипов в тканях может объяснять тканевую селективность действия (Kuiper, 1997). Инъекционный эфир представляет собой пролекарство, высвобождающееся из масляного депо. При ферментативном гидролизе валерат распадается на 17β-эстрадиол и соответствующую жирную кислоту; далее эстрадиол метаболизируется так же, как после непосредственной инъекции (Düsterberg, 1985). Временной профиль определяется депо: ципионат достигает пика позднее и действует дольше валерата (Oriowo, 1980); подкожное и внутримышечное введение ципионата обеспечивает сходную экспозицию (Sierra-Ramírez, 2011). Большая часть принятого внутрь валерата теряется при пресистемном метаболизме (Düsterberg, 1985)."
+    }
+  },
+  {
+    "name": "GBL",
+    "source": {
+      "summary": "Prodrug → GHB (GABA-B Agonist)",
+      "description": "A prodrug rapidly converted to GHB (gamma-hydroxybutyrate) by peripheral lactonases. The active form acts as an agonist at GHB receptors and GABA-B receptors. Faster onset than oral GHB owing to more rapid absorption and conversion, but carries the same steep dose-response curve and overdose risk."
+    },
+    "ru": {
+      "summary": "Пролекарство ГОМК (агониста ГАМК-B-рецепторов)",
+      "description": "Быстро превращается в гамма-гидроксибутират (ГОМК) под действием периферических лактоназ. Активная форма является агонистом рецепторов ГОМК и ГАМК-B. По сравнению с принятой внутрь ГОМК действие начинается быстрее из-за более быстрого всасывания и превращения. При этом сохраняются крутая зависимость эффекта от дозы и риск передозировки."
+    }
+  },
+  {
+    "name": "GHB",
+    "source": {
+      "summary": "GHB Receptor and GABA-B Receptor Agonist",
+      "description": "Acts as an agonist at the GHB receptor (a distinct Gi/Go-coupled GPCR, GPR172A) and at GABA-B receptors. At lower concentrations, GHB-receptor activation modulates dopamine and glutamate release, producing a stimulatory/euphoric phase; at higher concentrations GABA-B agonism predominates, producing sedation, deep sleep, and anesthesia. An endogenous brain substance synthesized from GABA. The steep dose-response curve makes the margin between recreational and overdose doses dangerously narrow."
+    },
+    "ru": {
+      "summary": "Агонист рецепторов ГОМК и ГАМК-B",
+      "description": "Активирует рецептор ГОМК (отдельный рецептор GPR172A, сопряжённый с Gi/Go) и ГАМК-B-рецепторы. При меньших концентрациях активация рецепторов ГОМК модулирует высвобождение дофамина и глутамата, вызывая фазу стимуляции и эйфории; при более высоких концентрациях преобладает агонизм ГАМК-B, приводящий к седации, глубокому сну и анестезии. Это эндогенное вещество головного мозга, синтезируемое из ГАМК. Из-за крутой зависимости эффекта от дозы граница между рекреационными дозами и передозировкой опасно узка."
+    }
+  },
+  {
+    "name": "Ibogaine",
+    "source": {
+      "summary": "Multimodal Psychoactive Alkaloid",
+      "description": "Acts on multiple neurotransmitter systems simultaneously. Its highest-affinity interaction is potent non-competitive antagonism of α3β4 nicotinic acetylcholine receptors, a likely key contributor to its anti-addictive effects. It is also a serotonin transporter inhibitor, a κ-opioid receptor agonist, a moderate-affinity NMDA receptor antagonist, and a sigma (notably sigma-2) ligand. The active metabolite noribogaine has prolonged μ-opioid receptor activity. This complex profile may reduce opioid withdrawal and craving but carries significant cardiac risk via hERG potassium-channel inhibition."
+    },
+    "ru": {
+      "summary": "Психоактивный алкалоид с несколькими механизмами действия",
+      "description": "Одновременно воздействует на несколько нейромедиаторных систем. Наиболее высокое сродство проявляет при мощном неконкурентном антагонизме α3β4-никотиновых ацетилхолиновых рецепторов; вероятно, это один из ключевых механизмов влияния на зависимость. Также ингибирует переносчик серотонина, активирует κ-опиоидные рецепторы, блокирует NMDA-рецепторы с умеренным сродством и связывается с σ-рецепторами, особенно σ2. Активный метаболит норибогаин оказывает длительное действие на μ-опиоидные рецепторы. Такой сложный профиль может уменьшать опиоидную абстиненцию и влечение, но связан со значительным сердечным риском вследствие ингибирования калиевых каналов hERG."
+    }
+  },
+  {
+    "name": "Ketamine",
+    "source": {
+      "summary": "NMDA Receptor Antagonist (Open-Channel Blocker)",
+      "description": "Binds inside the NMDA receptor's open pore, so it blocks channels that are already active, preferentially those on tonically firing inhibitory interneurons. Removing that inhibition disinhibits cortical pyramidal cells and produces a glutamate surge, which is a different account of the effect than simple receptor blockade. Downstream AMPA activation and mTOR signaling are the leading explanation for the antidepressant response, which outlasts the drug itself by days. The S-enantiomer is several times more potent at NMDA than the R."
+    },
+    "ru": {
+      "summary": "Антагонист NMDA-рецепторов (блокатор открытых каналов)",
+      "description": "Связывается внутри открытой поры NMDA-рецептора и поэтому блокирует уже активные каналы, преимущественно на тонически активных тормозных интернейронах. Снятие этого торможения растормаживает пирамидные клетки коры и вызывает резкий выброс глутамата — механизм, отличающийся от простой блокады рецепторов. Последующая активация AMPA-рецепторов и сигнального пути mTOR считается основным объяснением антидепрессивного ответа, сохраняющегося несколько дней после выведения вещества. S-энантиомер в несколько раз активнее R-энантиомера в отношении NMDA."
+    }
+  },
+  {
+    "name": "Kratom",
+    "source": {
+      "summary": "Partial μ-Opioid Agonist and Adrenergic/Serotonergic Modulator",
+      "description": "The primary alkaloid mitragynine acts as a partial agonist at μ-opioid receptors (MOR), producing dose-dependent analgesic and euphoric effects. At lower doses, stimulant-like effects are attributed to α2-adrenergic agonism and 5-HT2A antagonism. The metabolite 7-hydroxymitragynine has substantially higher MOR potency. Unlike classical opioids, mitragynine also acts as a κ-opioid receptor antagonist."
+    },
+    "ru": {
+      "summary": "Частичный агонист μ-опиоидных рецепторов и модулятор адренергической и серотонинергической передачи",
+      "description": "Основной алкалоид митрагинин является частичным агонистом μ-опиоидных рецепторов (MOR), вызывая дозозависимое обезболивание и эйфорию. Стимулирующие эффекты при меньших дозах связывают с агонизмом α2-адренорецепторов и антагонизмом 5-HT2A. Метаболит 7-гидроксимитрагинин обладает существенно большей активностью в отношении MOR. В отличие от классических опиоидов, митрагинин также является антагонистом κ-опиоидных рецепторов."
+    }
+  },
+  {
+    "name": "L-Theanine",
+    "source": {
+      "summary": "Glutamate Analogue with GABAergic and Serotonergic Effects",
+      "description": "An amino-acid analogue of glutamate found in tea leaves that crosses the blood-brain barrier. Its receptor pharmacology is poorly characterized: the best-supported direct interaction is low-affinity (micromolar) binding at ionotropic glutamate receptors (NMDA, AMPA, kainate) by structural mimicry of glutamate, which may produce weak antagonism. Animal studies report downstream increases in brain GABA, serotonin, and dopamine and modulation of EEG alpha-wave activity, though these are not established direct receptor actions. Promotes relaxation without sedation and may attenuate the anxiogenic effects of caffeine when co-administered."
+    },
+    "ru": {
+      "summary": "Аналог глутамата с ГАМКергическими и серотонинергическими эффектами",
+      "description": "Аминокислота, структурно сходная с глутаматом, содержится в чайных листьях и проникает через гематоэнцефалический барьер. Её рецепторная фармакология изучена недостаточно: наиболее подтверждённое прямое взаимодействие — низкоаффинное (микромолярное) связывание с ионотропными глутаматными рецепторами NMDA, AMPA и каинатного типа за счёт структурного сходства с глутаматом, что может обусловливать слабый антагонизм. В исследованиях на животных описано последующее повышение содержания ГАМК, серотонина и дофамина в мозге, а также изменение активности альфа-ритма ЭЭГ; эти эффекты не установлены как прямое рецепторное действие. Способствует расслаблению без седации и может ослаблять тревогу, вызванную кофеином, при совместном применении."
+    }
+  },
+  {
+    "name": "LSD",
+    "source": {
+      "summary": "5-HT2A Partial Agonist (Long Receptor Residence)",
+      "description": "A partial agonist at 5-HT2A, the receptor whose activation on cortical pyramidal neurons accounts for the psychedelic effect, with additional activity across the serotonin family and at dopamine D2. Its crystal structure explains the duration that dose alone cannot: an extracellular loop folds shut over the bound molecule, so it leaves the receptor slowly and signaling continues long after plasma levels fall. Active at microgram amounts."
+    },
+    "ru": {
+      "summary": "Частичный агонист 5-HT2A с длительным удержанием на рецепторе",
+      "description": "Частично активирует 5-HT2A-рецепторы, действие которых на пирамидных нейронах коры объясняет психоделический эффект; также воздействует на другие серотониновые рецепторы и дофаминовые D2-рецепторы. Кристаллическая структура объясняет продолжительность действия, которую нельзя объяснить одной дозой: внеклеточная петля закрывается над связанной молекулой, вследствие чего она медленно покидает рецептор, а передача сигнала продолжается после снижения концентрации в плазме. Активен в микрограммовых количествах."
+    }
+  },
+  {
+    "name": "Lamotrigine",
+    "source": {
+      "summary": "Voltage-Gated Sodium Channel Blocker and Glutamate Release Inhibitor",
+      "description": "Stabilizes neuronal membranes by binding the inactivated state of voltage-gated sodium channels, reducing sustained repetitive firing. The resulting suppression of presynaptic neurotransmitter release falls preferentially on glutamate rather than GABA, which distinguishes it from other sodium-channel blockers and may underlie its mood-stabilizing effect, particularly in preventing bipolar depressive episodes."
+    },
+    "ru": {
+      "summary": "Блокатор потенциалзависимых натриевых каналов и ингибитор высвобождения глутамата",
+      "description": "Стабилизирует мембраны нейронов, связываясь с инактивированными потенциалзависимыми натриевыми каналами и уменьшая устойчивую повторную импульсацию. Возникающее подавление пресинаптического высвобождения нейромедиаторов преимущественно затрагивает глутамат, а не ГАМК. Это отличает ламотриджин от других блокаторов натриевых каналов и может лежать в основе стабилизирующего настроение действия, особенно при профилактике депрессивных эпизодов биполярного расстройства."
+    }
+  },
+  {
+    "name": "Levothyroxine",
+    "source": {
+      "summary": "Thyroid Hormone Replacement (T4)",
+      "description": "Synthetic thyroxine (T4) converted to the more active triiodothyronine (T3) by peripheral deiodinase enzymes. T3 binds nuclear thyroid hormone receptors, modulating gene transcription to raise basal metabolic rate, cardiac output, oxygen consumption, and protein synthesis. Replaces deficient endogenous thyroid hormone in hypothyroidism."
+    },
+    "ru": {
+      "summary": "Заместительная терапия гормоном щитовидной железы (T4)",
+      "description": "Синтетический тироксин (T4), который под действием периферических дейодиназ превращается в более активный трийодтиронин (T3). T3 связывается с ядерными рецепторами тиреоидных гормонов и регулирует транскрипцию генов, повышая основной обмен, сердечный выброс, потребление кислорода и синтез белка. Восполняет недостаток эндогенных тиреоидных гормонов при гипотиреозе."
+    }
+  },
+  {
+    "name": "Lisdexamfetamine",
+    "source": {
+      "summary": "Prodrug of Dextroamphetamine (Monoamine Releasing Agent)",
+      "description": "A pharmacologically inactive prodrug cleaved in red blood cells to release dextroamphetamine and L-lysine. Dextroamphetamine then acts as a monoamine releasing agent, reversing the dopamine (DAT) and norepinephrine (NET) transporters, redistributing vesicular stores via VMAT2, and activating TAAR1. The prodrug formulation provides gradual release of active drug, reducing abuse potential and producing smoother pharmacokinetics than immediate-release amphetamine."
+    },
+    "ru": {
+      "summary": "Пролекарство декстроамфетамина (стимулятора высвобождения моноаминов)",
+      "description": "Фармакологически неактивное пролекарство, расщепляемое в эритроцитах с высвобождением декстроамфетамина и L-лизина. Декстроамфетамин стимулирует высвобождение моноаминов, обращая работу переносчиков дофамина (DAT) и норадреналина (NET), перераспределяя везикулярные запасы через VMAT2 и активируя TAAR1. Форма пролекарства обеспечивает постепенное высвобождение активного вещества, снижая потенциал злоупотребления и обеспечивая более плавную фармакокинетику, чем амфетамин немедленного высвобождения."
+    }
+  },
+  {
+    "name": "Lithium",
+    "source": {
+      "summary": "Mood Stabilizer with Multiple Intracellular Mechanisms",
+      "description": "Exact mechanism incompletely understood. Inhibits inositol monophosphatase (IMPase), depleting free inositol and dampening phosphoinositide second-messenger signaling. Inhibits glycogen synthase kinase-3β (GSK-3β), influencing neuroplasticity, circadian rhythm, and neuroprotection. Indirectly attenuates NMDA-receptor-mediated glutamate signaling, and also affects protein kinase C, cAMP, and arachidonic acid metabolism."
+    },
+    "ru": {
+      "summary": "Нормотимик с несколькими внутриклеточными механизмами действия",
+      "description": "Точный механизм изучен не полностью. Ингибирует инозитолмонофосфатазу (IMPase), уменьшая запас свободного инозитола и ослабляя фосфоинозитидную передачу сигналов через вторичные посредники. Ингибирует киназу гликогенсинтазы-3β (GSK-3β), влияя на нейропластичность, циркадные ритмы и нейропротекцию. Косвенно ослабляет глутаматную сигнализацию через NMDA-рецепторы, а также влияет на протеинкиназу C, цАМФ и обмен арахидоновой кислоты."
+    }
+  },
+  {
+    "name": "Loperamide",
+    "source": {
+      "summary": "Peripheral μ-Opioid Receptor Agonist",
+      "description": "Acts as a μ-opioid receptor agonist on myenteric plexus neurons in the gastrointestinal tract, reducing peristalsis and intestinal secretion. Does not cross the blood-brain barrier at therapeutic doses due to P-glycoprotein efflux, so it produces antidiarrheal effects without central opioid effects. At very high (supratherapeutic) doses, the efflux mechanism can be overwhelmed, producing central opioid effects and cardiotoxicity."
+    },
+    "ru": {
+      "summary": "Периферический агонист μ-опиоидных рецепторов",
+      "description": "Активирует μ-опиоидные рецепторы нейронов межмышечного нервного сплетения желудочно-кишечного тракта, уменьшая перистальтику и кишечную секрецию. При терапевтических дозах практически не проникает через гематоэнцефалический барьер благодаря выведению P-гликопротеином, поэтому оказывает противодиарейное действие без центральных опиоидных эффектов. При очень высоких дозах этот механизм может быть перегружен, что вызывает центральные опиоидные эффекты и кардиотоксичность."
+    }
+  },
+  {
+    "name": "MDMA",
+    "source": {
+      "summary": "Serotonin-Predominant Monoamine Releasing Agent and Empathogen",
+      "description": "Enters serotonergic, dopaminergic, and noradrenergic nerve terminals via their respective transporters and reverses transporter function to release stored monoamines, with strongest action at SERT. The pronounced serotonin release distinguishes it from amphetamine. It also directly inhibits SERT, DAT, and NET reuptake. Downstream serotonergic signaling stimulates oxytocin release from the hypothalamus, contributing to prosocial and empathogenic effects."
+    },
+    "ru": {
+      "summary": "Стимулятор высвобождения моноаминов с преобладанием серотонинергического действия; эмпатоген",
+      "description": "Проникает в окончания серотонинергических, дофаминергических и норадренергических нейронов через соответствующие переносчики и обращает их работу, вызывая высвобождение накопленных моноаминов. Наиболее выражено действие на SERT. Выраженное высвобождение серотонина отличает MDMA от амфетамина. Также непосредственно ингибирует обратный захват через SERT, DAT и NET. Последующая серотонинергическая сигнализация стимулирует высвобождение окситоцина из гипоталамуса, способствуя просоциальным и эмпатогенным эффектам."
+    }
+  },
+  {
+    "name": "Melatonin",
+    "source": {
+      "summary": "Melatonin MT1/MT2 Receptor Agonist",
+      "description": "Activates melatonin MT1 and MT2 receptors in the suprachiasmatic nucleus (SCN), the master circadian clock. MT1 activation suppresses SCN neuronal firing, promoting sleep onset; MT2 activation shifts circadian phase, entraining the sleep-wake cycle. Endogenous melatonin is secreted by the pineal gland in response to darkness, and exogenous melatonin mimics this signal."
+    },
+    "ru": {
+      "summary": "Агонист мелатониновых MT1/MT2-рецепторов",
+      "description": "Активирует MT1- и MT2-рецепторы супрахиазматического ядра — основного регулятора циркадных ритмов. Активация MT1 подавляет импульсацию нейронов этого ядра, способствуя засыпанию; активация MT2 сдвигает циркадную фазу и синхронизирует цикл сна и бодрствования. Эндогенный мелатонин выделяется эпифизом в ответ на темноту, а экзогенный воспроизводит этот сигнал."
+    }
+  },
+  {
+    "name": "Memantine",
+    "source": {
+      "summary": "Low-Affinity NMDA Receptor Antagonist (Neuroprotective)",
+      "description": "A low-affinity, uncompetitive NMDA receptor antagonist with rapid on/off kinetics. At therapeutic concentrations it preferentially blocks pathologically (tonically) activated NMDA receptors while preserving normal phasic synaptic NMDA signaling. This selectivity reduces excitotoxic neuronal damage in Alzheimer's disease without producing the dissociative effects of higher-affinity NMDA antagonists such as ketamine."
+    },
+    "ru": {
+      "summary": "Низкоаффинный антагонист NMDA-рецепторов (нейропротектор)",
+      "description": "Низкоаффинный неконкурентный блокатор NMDA-рецепторов с быстрым связыванием и отсоединением. При терапевтических концентрациях преимущественно блокирует патологически, тонически активированные NMDA-рецепторы, сохраняя нормальную фазическую синаптическую сигнализацию. Такая избирательность уменьшает эксайтотоксическое повреждение нейронов при болезни Альцгеймера без диссоциативных эффектов, характерных для более высокоаффинных антагонистов NMDA, например кетамина."
+    }
+  },
+  {
+    "name": "Metformin",
+    "source": {
+      "summary": "AMP-Activated Protein Kinase (AMPK) Activator",
+      "description": "Exact mechanism not fully established. Inhibits mitochondrial respiratory complex I, raising the cellular AMP:ATP ratio, which activates AMP-activated protein kinase (AMPK). AMPK activation suppresses hepatic gluconeogenesis and improves peripheral insulin sensitivity. Does not stimulate insulin secretion and does not cause hypoglycemia when used alone. May also modulate the gut microbiome and raise GLP-1 levels."
+    },
+    "ru": {
+      "summary": "Активатор АМФ-активируемой протеинкиназы (AMPK)",
+      "description": "Точный механизм установлен не полностью. Ингибирует комплекс I дыхательной цепи митохондрий, увеличивая клеточное соотношение АМФ/АТФ, что активирует АМФ-активируемую протеинкиназу (AMPK). Активация AMPK подавляет глюконеогенез в печени и повышает чувствительность периферических тканей к инсулину. Не стимулирует секрецию инсулина и при монотерапии обычно не вызывает гипогликемию. Также может изменять кишечную микробиоту и повышать уровень GLP-1."
+    }
+  },
+  {
+    "name": "Methadone",
+    "source": {
+      "summary": "Full μ-Opioid Agonist and NMDA Receptor Antagonist",
+      "description": "Acts as a full agonist at μ-opioid receptors with additional NMDA receptor antagonist activity. The NMDA antagonism may slow opioid tolerance development and contribute to analgesic efficacy in neuropathic pain. A very long and variable half-life provides sustained opioid receptor occupancy that suppresses withdrawal and craving. Also weakly inhibits serotonin and norepinephrine reuptake."
+    },
+    "ru": {
+      "summary": "Полный агонист μ-опиоидных рецепторов и антагонист NMDA-рецепторов",
+      "description": "Действует как полный агонист μ-опиоидных рецепторов и дополнительно блокирует NMDA-рецепторы. Антагонизм NMDA может замедлять развитие опиоидной толерантности и способствовать эффективности при нейропатической боли. Очень длительный и вариабельный период полувыведения обеспечивает продолжительное связывание опиоидных рецепторов, подавляя абстиненцию и влечение. Также слабо ингибирует обратный захват серотонина и норадреналина."
+    }
+  },
+  {
+    "name": "Methamphetamine",
+    "source": {
+      "summary": "Monoamine-Releasing Stimulant",
+      "description": "Carried into monoaminergic neurons, where it drives reverse transport of norepinephrine, dopamine, and serotonin through NET, DAT, and SERT. In rat synaptosomes it releases norepinephrine most potently, dopamine close behind, and serotonin about 30× weaker: catecholamine-dominant, but more serotonergic than amphetamine. It also agonizes TAAR1 (modulating its own release) and is a VMAT2 substrate that collapses the vesicular gradient, redistributing stored monoamines for efflux."
+    },
+    "ru": {
+      "summary": "Стимулятор высвобождения моноаминов",
+      "description": "Переносится внутрь моноаминергических нейронов, где вызывает обратный транспорт норадреналина, дофамина и серотонина через NET, DAT и SERT. В синаптосомах крыс наиболее выражено высвобождение норадреналина, немного слабее — дофамина, а серотонина примерно в 30 раз слабее. Поэтому действие преимущественно катехоламинергическое, но с более выраженным серотонинергическим компонентом, чем у амфетамина. Также активирует TAAR1, модулируя собственное действие на высвобождение, и является субстратом VMAT2, нарушающим везикулярный градиент и перераспределяющим накопленные моноамины для выхода из клетки."
+    }
+  },
+  {
+    "name": "Methaqualone",
+    "source": {
+      "summary": "GABA-A Positive Allosteric Modulator (Quinazolinone)",
+      "description": "A quinazolinone sedative-hypnotic that acts as a positive allosteric modulator of GABA-A receptors, binding at the transmembrane β(+)/α(–) subunit interface, a site distinct from the benzodiazepine, barbiturate, and neurosteroid sites and overlapping the general-anesthetic (etomidate) site. Potentiation widens the ion-conducting pore and destabilizes the hydrophobic activation gate, enhancing GABAergic inhibition to produce sedative, hypnotic, anxiolytic, and muscle-relaxant effects. Functionality is subtype-dependent."
+    },
+    "ru": {
+      "summary": "Положительный аллостерический модулятор ГАМК-A-рецепторов (производное хиназолинона)",
+      "description": "Седативно-снотворное средство ряда хиназолинонов, действующее как положительный аллостерический модулятор ГАМК-A-рецепторов. Связывается на трансмембранной границе субъединиц β(+)/α(–), в участке, отличном от бензодиазепинового, барбитуратного и нейростероидного, но перекрывающемся с участком связывания общих анестетиков (этомидата). Усиление функции рецептора расширяет ионопроводящую пору и дестабилизирует гидрофобные активационные ворота, усиливая ГАМКергическое торможение и вызывая седативное, снотворное, противотревожное и миорелаксирующее действие. Функциональный эффект зависит от подтипа рецептора."
+    }
+  },
+  {
+    "name": "Methcathinone",
+    "source": {
+      "summary": "Norepinephrine–Dopamine Releasing Agent (Substituted Cathinone)",
+      "description": "A β-keto amphetamine that enters norepinephrine and dopamine nerve terminals through their transporters and reverses them, releasing both catecholamines with equal potency. Release at the serotonin transporter takes four orders of magnitude more drug, so the effect is a catecholamine-dominant stimulant rather than an entactogen."
+    },
+    "ru": {
+      "summary": "Стимулятор высвобождения норадреналина и дофамина (замещённый катинон)",
+      "description": "β-Кетоамфетамин, который проникает в окончания норадренергических и дофаминергических нейронов через их переносчики и обращает их работу, вызывая высвобождение обоих катехоламинов с одинаковой активностью. Для высвобождения через переносчик серотонина требуется концентрация на четыре порядка выше, поэтому действие преимущественно катехоламинергическое стимулирующее, а не энтактогенное."
+    }
+  },
+  {
+    "name": "Methylphenidate",
+    "source": {
+      "summary": "Dopamine-Norepinephrine Reuptake Inhibitor",
+      "description": "Blocks the dopamine transporter (DAT) and norepinephrine transporter (NET), increasing synaptic dopamine and norepinephrine. Unlike amphetamines, it is a pure reuptake inhibitor: it does not reverse transporter function or release stored monoamines. Preferentially raises catecholamines in the prefrontal cortex and striatum, enhancing attention, working memory, and executive function."
+    },
+    "ru": {
+      "summary": "Ингибитор обратного захвата дофамина и норадреналина",
+      "description": "Блокирует переносчики дофамина (DAT) и норадреналина (NET), повышая синаптические концентрации обоих нейромедиаторов. В отличие от амфетаминов, действует исключительно как ингибитор обратного захвата: не обращает работу переносчиков и не высвобождает накопленные моноамины. Преимущественно повышает концентрации катехоламинов в префронтальной коре и полосатом теле, улучшая внимание, рабочую память и исполнительные функции."
+    }
+  },
+  {
+    "name": "Mirtazapine",
+    "source": {
+      "summary": "Noradrenergic and Specific Serotonergic Antidepressant (NaSSA)",
+      "description": "Blocks presynaptic α2-adrenergic autoreceptors and heteroreceptors, increasing norepinephrine and serotonin release. Simultaneously blocks 5-HT2A, 5-HT2C, and 5-HT3 receptors, directing serotonergic activity through 5-HT1A receptors. Potent histamine H1 antagonism produces marked sedation and appetite stimulation, particularly at lower doses where antihistaminic effects predominate."
+    },
+    "ru": {
+      "summary": "Норадренергический и специфический серотонинергический антидепрессант (НаССА)",
+      "description": "Блокирует пресинаптические α2-адренергические ауто- и гетерорецепторы, усиливая высвобождение норадреналина и серотонина. Одновременно блокирует 5-HT2A-, 5-HT2C- и 5-HT3-рецепторы, направляя серотонинергическую активность через 5-HT1A. Мощный антагонизм гистаминовых H1-рецепторов вызывает выраженную седацию и усиление аппетита, особенно при меньших дозах, при которых преобладает антигистаминное действие."
+    }
+  },
+  {
+    "name": "Mitragynine",
+    "source": {
+      "summary": "Partial μ-Opioid Agonist and Adrenergic/Serotonergic Modulator",
+      "description": "The primary alkaloid in kratom. Acts as a partial agonist at μ-opioid receptors (MOR), producing dose-dependent analgesic and euphoric effects. At lower doses, stimulant-like effects are attributed to α2-adrenergic agonism and 5-HT2A antagonism. The metabolite 7-hydroxymitragynine has substantially higher MOR potency. Also acts as a κ-opioid receptor antagonist."
+    },
+    "ru": {
+      "summary": "Частичный агонист μ-опиоидных рецепторов и модулятор адренергической и серотонинергической передачи",
+      "description": "Основной алкалоид кратома. Действует как частичный агонист μ-опиоидных рецепторов (MOR), вызывая дозозависимое обезболивание и эйфорию. Стимулирующие эффекты при меньших дозах связывают с агонизмом α2-адренорецепторов и антагонизмом 5-HT2A. Метаболит 7-гидроксимитрагинин обладает существенно большей активностью в отношении MOR. Также является антагонистом κ-опиоидных рецепторов."
+    }
+  },
+  {
+    "name": "Modafinil",
+    "source": {
+      "summary": "Wakefulness-Promoting Agent (Atypical Stimulant)",
+      "description": "Mechanism not fully established. Weakly inhibits the dopamine transporter (DAT), increasing extracellular dopamine; this is the only well-validated direct molecular target. Downstream of this it activates hypothalamic orexin/hypocretin neurons and raises histamine release in the tuberomammillary nucleus, both promoting wakefulness, and indirectly modulates norepinephrine, serotonin, and glutamate/GABA balance. Unlike amphetamines, it does not significantly release catecholamines."
+    },
+    "ru": {
+      "summary": "Средство, поддерживающее бодрствование (атипичный стимулятор)",
+      "description": "Механизм установлен не полностью. Слабо ингибирует переносчик дофамина (DAT), увеличивая внеклеточную концентрацию дофамина; это единственная хорошо подтверждённая непосредственная молекулярная мишень. Далее активирует орексиновые (гипокретиновые) нейроны гипоталамуса и повышает высвобождение гистамина в туберомаммиллярном ядре, что способствует бодрствованию. Косвенно модулирует норадреналин, серотонин и баланс глутамата и ГАМК. В отличие от амфетаминов, не вызывает существенного высвобождения катехоламинов."
+    }
   }
 ]
