@@ -32,31 +32,42 @@ jobs:
       actions: write
       contents: read
     steps:
-      - name: Cancel and remove explicitly selected old runs
+      - name: Keep only the newest localization build
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for id in 46942800659 46942203660 46941382398 46940253512 46939628248 46939564319 46939386227 46939209738 46939138825 46938781269 46938320906 46937414771 46936817719 46935652904; do
+          API="repos/$GITHUB_REPOSITORY"
+          LIST="$API/actions/workflows/android-apk.yml/runs?per_page=100"
+          FILTER=".workflow_runs[] | select(.head_branch == \"localization/ru-android\" and .run_number < $GITHUB_RUN_NUMBER) | .id"
+          OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
+          for id in $OLD; do
             test "$id" != "$GITHUB_RUN_ID"
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .head_branch > "$RUNNER_TEMP/branch" 2>/dev/null; then
-              test "$(cat "$RUNNER_TEMP/branch")" = localization/ru-android
-              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" >/dev/null 2>&1 || true
+            status=$(gh api "$API/actions/runs/$id" --jq .status)
+            if [ "$status" != completed ]; then
+              gh api -X POST "$API/actions/runs/$id/cancel" || true
             fi
           done
-          for id in 46942800659 46942203660 46941382398 46940253512 46939628248 46939564319 46939386227 46939209738 46939138825 46938781269 46938320906 46937414771 46936817719 46935652904; do
-            for attempt in 1 2 3 4 5; do
-              if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .status > "$RUNNER_TEMP/status" 2>/dev/null; then
-                break
-              fi
-              if [ "$(cat "$RUNNER_TEMP/status")" = completed ]; then
-                gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$id"
+          for attempt in $(seq 1 24); do
+            OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
+            if [ -z "$OLD" ]; then
+              echo "All previous localization builds removed."
+              exit 0
+            fi
+            for id in $OLD; do
+              test "$id" != "$GITHUB_RUN_ID"
+              status=$(gh api "$API/actions/runs/$id" --jq .status 2>/dev/null || true)
+              if [ "$status" = completed ]; then
+                gh api -X DELETE "$API/actions/runs/$id"
                 echo "Removed obsolete build $id"
-                break
               fi
-              sleep 3
             done
+            sleep 5
           done
+          OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
+          if [ -n "$OLD" ]; then
+            echo "::warning::Some old run records are still present: $OLD"
+          fi
 
   translation-check:
     needs: cleanup-old-runs
