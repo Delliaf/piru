@@ -5,9 +5,8 @@
 # bridge Gradle packages. There is no other way to produce the bridge, so this job
 # is the Android build, not a wrapper around one.
 #
-# The APK is signed with a throwaway key: the release key lives in the
-# maintainer's macOS keychain and never leaves it, so a build made here cannot
-# update an installed copy.
+# Distribution APKs are signed in a separate job using the permanent fork key.
+# The temporary smoke-test signature is never distributed.
 name: Android APK
 
 on:
@@ -26,6 +25,7 @@ permissions:
 jobs:
   cleanup-old-runs:
     name: Remove superseded Android build runs
+    if: github.ref == 'refs/heads/localization/ru-android'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -33,6 +33,7 @@ jobs:
       contents: read
     steps:
       - name: Keep only the newest localization build
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -243,7 +244,19 @@ jobs:
           PIRU_CONFIG: release
           PIRU_UNSIGNED: 1
 
-      - name: Sign with a throwaway key
+      - name: Save unsigned APK for release signing
+        run: |
+          cp "$PIRU_ANDROID_STAGE/.build/Android/app/outputs/apk/release/app-release-unsigned.apk" "$RUNNER_TEMP/Piru-arm64-unsigned.apk"
+          test -s "$RUNNER_TEMP/Piru-arm64-unsigned.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Piru-arm64-unsigned
+          path: ${{ runner.temp }}/Piru-arm64-unsigned.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Sign temporary smoke-test APK (never distributed)
+        continue-on-error: true
         run: |
           set -euo pipefail
           BUILD_TOOLS=$(ls -d "$PIRU_ANDROID/android-sdk/build-tools"/* | sort -V | tail -1)
@@ -256,25 +269,15 @@ jobs:
           "$BUILD_TOOLS/apksigner" sign --ks "$RUNNER_TEMP/ci.p12" --ks-type PKCS12 \
             --ks-key-alias piru --ks-pass pass:piru-ci-2026 --key-pass pass:piru-ci-2026 \
             --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
-            --out "$RUNNER_TEMP/Piru-arm64.apk" "$RUNNER_TEMP/aligned.apk"
-          "$BUILD_TOOLS/apksigner" verify --verbose "$RUNNER_TEMP/Piru-arm64.apk"
-          unzip -l "$RUNNER_TEMP/Piru-arm64.apk" | grep -E "lib/|classes.*dex"
+            --out "$RUNNER_TEMP/Piru-smoke-only.apk" "$RUNNER_TEMP/aligned.apk"
+          "$BUILD_TOOLS/apksigner" verify --verbose "$RUNNER_TEMP/Piru-smoke-only.apk"
+          unzip -l "$RUNNER_TEMP/Piru-smoke-only.apk" | grep -E "lib/|classes.*dex"
 
-      - name: The unsigned APK, so a signing failure costs no rebuild
-        if: always()
-        run: cp "$PIRU_ANDROID_STAGE/.build/Android/app/outputs/apk/release/app-release-unsigned.apk" "$RUNNER_TEMP/Piru-arm64-unsigned.apk" || true
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Piru-arm64-apk
-          path: ${{ runner.temp }}/Piru-arm64*.apk
-          if-no-files-found: error
       - name: Russian Android launch smoke test
         id: smoke
         continue-on-error: true
         timeout-minutes: 12
-        run: bash localization/android_ru_smoke.sh "$RUNNER_TEMP/Piru-arm64.apk" "$RUNNER_TEMP/ru-ui"
+        run: bash localization/android_ru_smoke.sh "$RUNNER_TEMP/Piru-smoke-only.apk" "$RUNNER_TEMP/ru-ui"
       - name: Upload Russian Android UI evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -288,8 +291,49 @@ jobs:
           echo "Russian UI smoke test: ${{ steps.smoke.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Screenshots still require human visual review; APK generation and emulator availability are separate checks." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publish APK using the original version
-        if: success() && github.ref == 'refs/heads/localization/ru-android'
+
+  release:
+    name: Sign and publish with the permanent fork key
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Piru-arm64-unsigned
+          path: unsigned
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android build tools
+        run: sdkmanager "build-tools;36.0.0"
+      - name: Sign and verify APK
+        env:
+          PIRU_KEYSTORE_B64: ${{ secrets.PIRU_KEYSTORE_B64 }}
+          PIRU_KEYSTORE_PASSWORD: ${{ secrets.PIRU_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PIRU_KEYSTORE_B64" ] || [ -z "$PIRU_KEYSTORE_PASSWORD" ]; then
+            echo "::error::Permanent signing key is not configured. Configure the repository secrets and rerun failed jobs. The unsigned APK is retained; no incompatible release is published."
+            exit 1
+          fi
+          umask 077
+          KEY="$RUNNER_TEMP/piru-release.p12"
+          trap 'rm -f "$KEY"' EXIT
+          printf '%s' "$PIRU_KEYSTORE_B64" | base64 --decode > "$KEY"
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$TOOLS/zipalign" -P 16 -f 4 unsigned/Piru-arm64-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias piru \
+            --ks-pass env:PIRU_KEYSTORE_PASSWORD --key-pass env:PIRU_KEYSTORE_PASSWORD \
+            --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
+            --out "$RUNNER_TEMP/Piru-arm64.apk" "$RUNNER_TEMP/aligned.apk"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$RUNNER_TEMP/Piru-arm64.apk"
+      - name: Check APK version and publish
+        if: github.ref == 'refs/heads/localization/ru-android'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -297,15 +341,35 @@ jobs:
           VERSION=$(python3 -c 'import re; print(re.search(r"MARKETING_VERSION = ([\d.]+);", open("Piru.xcodeproj/project.pbxproj").read()).group(1))')
           CODE=$(python3 -c 'import re; print(re.search(r"CURRENT_PROJECT_VERSION = (\d+);", open("Piru.xcodeproj/project.pbxproj").read()).group(1))')
           APK="$RUNNER_TEMP/Piru-arm64.apk"
-          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$TOOLS/apksigner" verify "$APK"
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           BADGING=$("$TOOLS/aapt" dump badging "$APK")
+          printf '%s\n' "$BADGING" | grep -F "package: name='glass.kagerou.piru'"
           printf '%s\n' "$BADGING" | grep -F "versionName='$VERSION'"
           printf '%s\n' "$BADGING" | grep -F "versionCode='$CODE'"
+          CERT=$("$TOOLS/apksigner" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          test -n "$CERT"
           HEAD_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/localization/ru-android" --jq .object.sha)
           test "$HEAD_SHA" = "$GITHUB_SHA"
           TAG="android-v$VERSION"
           cd "$RUNNER_TEMP"
+          # The published certificate fingerprint is public, never the key itself.
+          # Compare every subsequent release with the latest previously published fingerprint.
+          if gh release view --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download --repo "$GITHUB_REPOSITORY" --pattern signing-cert-sha256.txt --output previous-cert.txt
+            test "$(cat previous-cert.txt)" = "$CERT" || { echo "::error::Signing identity changed; refusing incompatible update."; exit 1; }
+          fi
+          printf '%s\n' "$CERT" > signing-cert-sha256.txt
           cp "$APK" "Piru-$VERSION-arm64.apk"
-          shasum -a 256 "Piru-$VERSION-arm64.apk" > "Piru-$VERSION-arm64.apk.sha256"
-          gh release create "$TAG" "Piru-$VERSION-arm64.apk" "Piru-$VERSION-arm64.apk.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Piru $VERSION" --notes "Русский интерфейс и частичный перевод фармакологической базы. Версия оригинала $VERSION, код сборки $CODE. APK подписан одноразовым ключом, поэтому не обновляет оригинальное приложение или предыдущую CI-сборку. Перед переустановкой сохраните резервную копию. Исходники: $GITHUB_SHA." --latest
+          sha256sum "Piru-$VERSION-arm64.apk" > "Piru-$VERSION-arm64.apk.sha256"
+          NOTES="Русская локализация Piru. Версия оригинала $VERSION, код сборки $CODE. Постоянная подпись форка; обновления поверх предыдущих релизов этого форка сохраняют данные. Оригинальный APK подписан другим ключом. Фармакологическая база переведена частично. Исходный коммит: $GITHUB_SHA."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "Piru-$VERSION-arm64.apk" "Piru-$VERSION-arm64.apk.sha256" signing-cert-sha256.txt --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "Piru $VERSION" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" "Piru-$VERSION-arm64.apk" "Piru-$VERSION-arm64.apk.sha256" signing-cert-sha256.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Piru $VERSION" --notes "$NOTES" --latest
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Piru-arm64-apk
+          path: ${{ runner.temp }}/Piru-arm64.apk
+          if-no-files-found: error
