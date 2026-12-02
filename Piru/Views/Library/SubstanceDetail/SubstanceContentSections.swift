@@ -45,9 +45,15 @@ struct OverviewSection: View {
                         .buttonStyle(.plain)
                     }
                     if overview.machineTranslated {
-                        Label("Machine-translated from FreeOD Wiki", systemImage: "character.bubble")
-                            .font(.caption2)
-                            .foregroundStyle(Theme.tertiaryLabel)
+                        if ContentLanguage.current == .ru {
+                            Text(verbatim: "Машинный перевод. Сверяйте медицинские сведения с оригиналом.")
+                                .font(.caption2)
+                                .foregroundStyle(Theme.tertiaryLabel)
+                        } else {
+                            Label("Machine-translated from FreeOD Wiki", systemImage: "character.bubble")
+                                .font(.caption2)
+                                .foregroundStyle(Theme.tertiaryLabel)
+                        }
                     }
                     // Card and footer share one row — see ``DoseDurationSection``
                     // for why a peer row grows a hairline at some card heights.

@@ -31,3 +31,7 @@ The macOS build uploads an unsigned intermediate APK. A separate Linux release j
 ## Class-mechanism localization
 
 All 34 upstream class-mechanism templates now have source-exact Russian translations. 37 further names were added, for 653 curated name mappings. Source priority stays ahead of Russian language preference. The CI integrity check permits only added Russian mechanism rows; original scientific facts remain unchanged. Actual database match counts are printed during staging.
+
+## Offline Russian reference prose
+
+CI now generates a cached, source-keyed overlay for descriptions and mechanisms_summary from public bundled data only, using Helsinki-NLP/opus-mt-en-ru at revision d233a4e3d86c87375aaa69b518dbf4435a8b0c97. Exact existing translations are preferred; automatic translations are visibly marked. Numeric tokens, URLs and selected technical identifiers are checked. Failed/overlong translations fall back to source text. The generated JSON is retained as a CI artifact, then applied to the verified staged DB with original source and citation IDs preserved. No user journal data is processed and no medical calculations change. The unit test covers guard checks and repeat application. External live websites, Chinese-only prose and the other free-text fields (including dose and interaction notes and detailed subjective-effect descriptions) are not comprehensively translated by this pass. Machine translation is not clinical review; actual coverage requires the CI run. Signing and version remain unchanged.
