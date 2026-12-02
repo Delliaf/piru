@@ -44,6 +44,8 @@ jobs:
 
   apk:
     needs: translation-check
+    permissions:
+      contents: write
     name: ARM64 APK (release)
     # macos-latest: macos-15 is no longer a label GitHub schedules, and macos-14's
     # Xcode is too old for the package's swift-tools-version.
@@ -239,3 +241,25 @@ jobs:
         run: |
           echo "Russian UI smoke test: ${{ steps.smoke.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Screenshots still require human visual review; APK generation and emulator availability are separate checks." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish APK using the original version
+        if: success() && github.ref == 'refs/heads/localization/ru-android'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION=$(python3 -c 'import re; print(re.search(r"MARKETING_VERSION = ([\d.]+);", open("Piru.xcodeproj/project.pbxproj").read()).group(1))')
+          CODE=$(python3 -c 'import re; print(re.search(r"CURRENT_PROJECT_VERSION = (\d+);", open("Piru.xcodeproj/project.pbxproj").read()).group(1))')
+          APK="$RUNNER_TEMP/Piru-arm64.apk"
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$TOOLS/apksigner" verify "$APK"
+          BADGING=$("$TOOLS/aapt" dump badging "$APK")
+          printf '%s\n' "$BADGING" | grep -F "versionName='$VERSION'"
+          printf '%s\n' "$BADGING" | grep -F "versionCode='$CODE'"
+          HEAD_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/localization/ru-android" --jq .object.sha)
+          test "$HEAD_SHA" = "$GITHUB_SHA"
+          TAG="android-v$VERSION"
+          cd "$RUNNER_TEMP"
+          cp "$APK" "Piru-$VERSION-arm64.apk"
+          shasum -a 256 "Piru-$VERSION-arm64.apk" > "Piru-$VERSION-arm64.apk.sha256"
+          gh release create "$TAG" "Piru-$VERSION-arm64.apk" "Piru-$VERSION-arm64.apk.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Piru $VERSION" --notes "Русский интерфейс и частичный перевод фармакологической базы. Версия оригинала $VERSION, код сборки $CODE. APK подписан одноразовым ключом, поэтому не обновляет оригинальное приложение или предыдущую CI-сборку. Перед переустановкой сохраните резервную копию. Исходники: $GITHUB_SHA." --latest
