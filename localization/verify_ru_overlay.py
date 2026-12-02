@@ -8,6 +8,7 @@ ALLOWED = {
     "localized_names": "lang",
     "category_mechanisms": "language",
     "effect_vocab_labels": "language",
+    "mechanisms_summary": "language",
 }
 
 
@@ -36,7 +37,7 @@ def verify(original, translated):
         for table, language in ALLOWED.items():
             n = db.execute(f"SELECT count(*) FROM {ident(table)} WHERE {ident(language)}='ru'").fetchone()[0]
             print(f"{table}: {n} Russian rows")
-            if n == 0:
+            if n == 0 and table != "mechanisms_summary":
                 raise AssertionError(f"Missing Russian rows: {table}")
         if db.execute("PRAGMA main.integrity_check").fetchone() != ("ok",):
             raise AssertionError("Database integrity check failed")

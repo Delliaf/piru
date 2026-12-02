@@ -120,8 +120,11 @@ nonisolated enum ContentLanguage: String {
     /// machine-translated en rows) show. `rawValue` is a fixed enum literal, so
     /// interpolating it carries no injection risk.
     func clauses(column col: String) -> (whereAnd: String, orderPrefix: String) {
+        if self == .ru {
+            return (" AND \(col) IN ('ru', 'en', 'und') ", "(\(col) = 'ru') DESC, ")
+        }
         if isChinese {
-            return ("", "(\(col) = '\(rawValue)') DESC, (\(col) LIKE 'zh%') DESC, ")
+            return (" AND \(col) != 'ru' ", "(\(col) = '\(rawValue)') DESC, (\(col) LIKE 'zh%') DESC, ")
         }
         return (" AND \(col) IN ('en', 'und') ", "")
     }
@@ -831,6 +834,7 @@ struct SubstanceReadModel {
         let lang = language.clauses(column: "t.language")
         let rank = Self.fieldRankSQL(field: fieldPriority, alias: "t", order: order)
         let overrideJoin = rank.join
+        let textOrder = language == .ru ? "\(rank.orderBy), (t.language = 'ru') DESC" : "\(lang.orderPrefix)\(rank.orderBy)"
         // Primary: the highest-priority enabled source, in the preferred language.
         if let row = try Row.fetchOne(db, sql: """
             SELECT \(columns), t.machine_translated, src.slug AS source_slug, t.language AS row_language
@@ -840,7 +844,7 @@ struct SubstanceReadModel {
              WHERE t.substance_id = ?
                AND src.slug IN (\(enabledSourceListSQL))
                \(lang.whereAnd)
-             ORDER BY \(lang.orderPrefix)\(rank.orderBy)
+             ORDER BY \(textOrder)
              LIMIT 1
         """, arguments: [substanceID]) {
             return row
@@ -862,7 +866,7 @@ struct SubstanceReadModel {
               \(overrideJoin)
              WHERE t.substance_id = ?
                \(lang.whereAnd)
-             ORDER BY \(lang.orderPrefix)\(rank.orderBy)
+             ORDER BY \(textOrder)
              LIMIT 1
         """, arguments: [substanceID])
     }

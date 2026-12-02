@@ -87,6 +87,7 @@ jobs:
           cp Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/apply_ru_substance_names.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/apply_ru_reference.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
+          python3 localization/apply_ru_class_mechanisms.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/verify_ru_overlay.py Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
 
   apk:

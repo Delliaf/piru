@@ -305,6 +305,7 @@ def stage_resources(tree: Path):
     subprocess.run(["python3", str(REPO / "localization/apply_ru_android.py"), str(resources / "Localizable.xcstrings")], check=True)
     subprocess.run(["python3", str(REPO / "localization/apply_ru_substance_names.py"), str(resources / catalog.name)], check=True)
     subprocess.run(["python3", str(REPO / "localization/apply_ru_reference.py"), str(resources / catalog.name)], check=True)
+    subprocess.run(["python3", str(REPO / "localization/apply_ru_class_mechanisms.py"), str(resources / catalog.name)], check=True)
     flatten_asset_catalog(REPO / "Shared/Assets.xcassets", resources / "Module.xcassets")
     shutil.copytree(REPO / "Piru/Resources/Licenses", resources / "Licenses", dirs_exist_ok=True)
     shutil.copytree(ANDROID / "licenses", resources / "Licenses", dirs_exist_ok=True)

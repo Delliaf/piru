@@ -1,0 +1,376 @@
+[
+  {
+    "class": "aceInhibitor",
+    "source": {
+      "summary": "Angiotensin-Converting Enzyme (ACE) Inhibitor",
+      "description": "Inhibits angiotensin-converting enzyme (ACE), preventing the conversion of angiotensin I to angiotensin II, a potent vasoconstrictor. Also reduces degradation of bradykinin, a vasodilator. The net effect is decreased peripheral vascular resistance, reduced aldosterone secretion, and lower blood pressure. ACE inhibitors also reduce cardiac remodeling after myocardial infarction."
+    },
+    "ru": {
+      "summary": "Ингибитор ангиотензинпревращающего фермента (АПФ)",
+      "description": "Ингибирует ангиотензинпревращающий фермент (АПФ), препятствуя превращению ангиотензина I в ангиотензин II — мощное сосудосуживающее вещество. Также замедляет распад брадикинина, расширяющего сосуды. В результате уменьшаются периферическое сосудистое сопротивление, секреция альдостерона и артериальное давление. Ингибиторы АПФ также уменьшают ремоделирование сердца после инфаркта миокарда."
+    }
+  },
+  {
+    "class": "amphetamine",
+    "source": {
+      "summary": "Monoamine Releasing Agent",
+      "description": "Enters monoaminergic nerve terminals via dopamine (DAT), norepinephrine (NET), and serotonin (SERT) transporters, then reverses their function to release stored neurotransmitters into the synaptic cleft. Also activates trace amine-associated receptor 1 (TAAR1), inhibits vesicular monoamine transporter 2 (VMAT2), and weakly inhibits monoamine oxidase. The net effect is a substantial increase in synaptic dopamine, norepinephrine, and to a lesser extent serotonin."
+    },
+    "ru": {
+      "summary": "Стимулятор высвобождения моноаминов",
+      "description": "Проникает в окончания моноаминергических нейронов через переносчики дофамина (DAT), норадреналина (NET) и серотонина (SERT), затем обращает их функцию, вызывая высвобождение накопленных нейромедиаторов в синаптическую щель. Также активирует рецептор 1, ассоциированный со следовыми аминами (TAAR1), ингибирует везикулярный переносчик моноаминов 2 (VMAT2) и слабо ингибирует моноаминоксидазу. В результате существенно повышаются синаптические концентрации дофамина, норадреналина и, в меньшей степени, серотонина."
+    }
+  },
+  {
+    "class": "antihistamine1",
+    "source": {
+      "summary": "Histamine H1 Receptor Inverse Agonist (First-Generation)",
+      "description": "Acts as an inverse agonist at histamine H1 receptors, reducing constitutive receptor activity and blocking histamine-mediated signaling. Crosses the blood-brain barrier readily, producing sedation, anxiolysis, and antiemetic activity through central H1 blockade. Most also have significant anticholinergic (muscarinic antagonist) activity."
+    },
+    "ru": {
+      "summary": "Обратный агонист гистаминовых H1-рецепторов (первое поколение)",
+      "description": "Действует как обратный агонист гистаминовых H1-рецепторов, снижая их конститутивную активность и блокируя передачу гистаминового сигнала. Легко проникает через гематоэнцефалический барьер, вызывая седативное, анксиолитическое и противорвотное действие посредством центральной блокады H1-рецепторов. Большинство таких средств также обладают выраженной антихолинергической активностью (антагонизмом мускариновых рецепторов)."
+    }
+  },
+  {
+    "class": "antihistamine2",
+    "source": {
+      "summary": "Histamine H1 Receptor Inverse Agonist (Second-Generation)",
+      "description": "Selectively acts as an inverse agonist at peripheral histamine H1 receptors with minimal blood-brain barrier penetration. Provides antiallergic and antipruritic effects without significant sedation or cognitive impairment. Reduced CNS penetration is due to P-glycoprotein efflux at the blood-brain barrier."
+    },
+    "ru": {
+      "summary": "Обратный агонист гистаминовых H1-рецепторов (второе поколение)",
+      "description": "Избирательно действует как обратный агонист периферических гистаминовых H1-рецепторов при минимальном проникновении через гематоэнцефалический барьер. Обеспечивает противоаллергическое и противозудное действие без выраженной седации или нарушения когнитивных функций. Ограниченное проникновение в ЦНС обусловлено выведением вещества P-гликопротеином на гематоэнцефалическом барьере."
+    }
+  },
+  {
+    "class": "arb",
+    "source": {
+      "summary": "Angiotensin II Receptor Blocker (ARB)",
+      "description": "Selectively blocks angiotensin II type 1 (AT1) receptors, preventing the vasoconstrictive, aldosterone-secreting, and growth-promoting effects of angiotensin II. Unlike ACE inhibitors, ARBs do not affect bradykinin metabolism and therefore do not cause cough. Provides similar hemodynamic effects to ACE inhibitors through a different mechanism."
+    },
+    "ru": {
+      "summary": "Блокатор рецепторов ангиотензина II (БРА)",
+      "description": "Избирательно блокирует рецепторы ангиотензина II типа 1 (AT1), препятствуя сосудосуживающему действию, стимуляции секреции альдостерона и роста тканей под влиянием ангиотензина II. В отличие от ингибиторов АПФ, БРА не влияют на метаболизм брадикинина и поэтому не вызывают характерного для него кашля. Обеспечивают сходные с ингибиторами АПФ гемодинамические эффекты посредством другого механизма."
+    }
+  },
+  {
+    "class": "atypicalAP",
+    "source": {
+      "summary": "Serotonin-Dopamine Antagonist (Second-Generation Antipsychotic)",
+      "description": "Antagonizes both dopamine D2 and serotonin 5-HT2A receptors. The 5-HT2A antagonism modulates dopamine release in the nigrostriatal pathway, reducing extrapyramidal side effects compared to first-generation agents. May improve negative symptoms and cognitive function. Individual agents differ in their affinity for additional receptors including H1, α1, and muscarinic receptors."
+    },
+    "ru": {
+      "summary": "Антагонист серотониновых и дофаминовых рецепторов (антипсихотик второго поколения)",
+      "description": "Блокирует дофаминовые D2- и серотониновые 5-HT2A-рецепторы. Антагонизм 5-HT2A модулирует высвобождение дофамина в нигростриарном пути, уменьшая экстрапирамидные побочные эффекты по сравнению с препаратами первого поколения. Может уменьшать негативную симптоматику и улучшать когнитивные функции. Отдельные препараты различаются сродством к дополнительным рецепторам, включая H1, α1 и мускариновые рецепторы."
+    }
+  },
+  {
+    "class": "barb",
+    "source": {
+      "summary": "GABA-A Positive Allosteric Modulator (Barbiturate)",
+      "description": "Binds to a distinct site on the GABA-A receptor, acting as a positive allosteric modulator that increases the duration of chloride channel opening (unlike benzodiazepines which increase frequency). At higher concentrations, can directly activate GABA-A receptors even without GABA, accounting for their greater overdose lethality. Also inhibits AMPA/kainate glutamate receptors."
+    },
+    "ru": {
+      "summary": "Положительный аллостерический модулятор ГАМК-A-рецепторов (барбитурат)",
+      "description": "Связывается с отдельным участком ГАМК-A-рецептора и действует как положительный аллостерический модулятор, увеличивая длительность открытия хлоридных каналов (в отличие от бензодиазепинов, повышающих частоту открытия). При более высоких концентрациях способен непосредственно активировать ГАМК-A-рецепторы даже в отсутствие ГАМК, что объясняет более высокую летальность при передозировке. Также ингибирует глутаматные AMPA- и каинатные рецепторы."
+    }
+  },
+  {
+    "class": "benzo",
+    "source": {
+      "summary": "GABA-A Positive Allosteric Modulator (Benzodiazepine)",
+      "description": "Binds to the benzodiazepine site at the interface of α and γ subunits on GABA-A receptors, acting as a positive allosteric modulator. Enhances the effect of GABA by increasing the frequency of chloride channel opening, leading to neuronal hyperpolarization and reduced excitability. Produces anxiolytic, sedative, hypnotic, anticonvulsant, and muscle relaxant effects."
+    },
+    "ru": {
+      "summary": "Положительный аллостерический модулятор ГАМК-A-рецепторов (бензодиазепин)",
+      "description": "Связывается с бензодиазепиновым участком на границе α- и γ-субъединиц ГАМК-A-рецепторов, действуя как положительный аллостерический модулятор. Усиливает действие ГАМК, повышая частоту открытия хлоридных каналов, что приводит к гиперполяризации нейронов и снижению их возбудимости. Обладает анксиолитическим, седативным, снотворным, противосудорожным и миорелаксирующим действием."
+    }
+  },
+  {
+    "class": "betaBlocker",
+    "source": {
+      "summary": "β-Adrenergic Receptor Antagonist",
+      "description": "Competitively blocks β-adrenergic receptors, preventing the effects of catecholamines. β1-selective agents primarily reduce heart rate and cardiac contractility. Non-selective agents also block β2 receptors in bronchial smooth muscle and peripheral vasculature. Used for hypertension, arrhythmias, heart failure, and performance anxiety."
+    },
+    "ru": {
+      "summary": "Антагонист β-адренорецепторов",
+      "description": "Конкурентно блокирует β-адренорецепторы, препятствуя действию катехоламинов. β1-селективные препараты преимущественно снижают частоту сердечных сокращений и сократимость миокарда. Неселективные препараты также блокируют β2-рецепторы гладких мышц бронхов и периферических сосудов. Применяются при артериальной гипертензии, аритмиях, сердечной недостаточности и тревоге перед выступлениями."
+    }
+  },
+  {
+    "class": "cannabinoidAgonist",
+    "source": {
+      "summary": "Cannabinoid CB1/CB2 Receptor Agonist",
+      "description": "Acts as an agonist at cannabinoid CB1 receptors in the central nervous system and CB2 receptors in immune tissues. CB1 activation inhibits adenylyl cyclase and modulates ion channels via Gi/Go proteins, reducing neurotransmitter release (particularly GABA and glutamate) in brain regions involved in reward, memory, coordination, and pain perception."
+    },
+    "ru": {
+      "summary": "Агонист каннабиноидных рецепторов CB1/CB2",
+      "description": "Действует как агонист каннабиноидных рецепторов CB1 в центральной нервной системе и CB2 в иммунных тканях. Активация CB1 подавляет аденилатциклазу и модулирует ионные каналы через белки Gi/Go, уменьшая высвобождение нейромедиаторов (особенно ГАМК и глутамата) в областях мозга, связанных с системой вознаграждения, памятью, координацией и восприятием боли."
+    }
+  },
+  {
+    "class": "cathinonePyrovalerone",
+    "source": {
+      "summary": "Dopamine–Norepinephrine Reuptake Inhibitor (Pyrovalerone Cathinone)",
+      "description": "A pyrrolidine cathinone that potently blocks the dopamine and norepinephrine transporters (DAT/NET) without releasing monoamines and with little serotonergic activity. The strong, long-lasting rise in dopamine and norepinephrine is intensely stimulating and carries a high risk of compulsive redosing."
+    },
+    "ru": {
+      "summary": "Ингибитор обратного захвата дофамина и норадреналина (катинон пирролидинового ряда)",
+      "description": "Пирролидиновый катинон, который мощно блокирует переносчики дофамина и норадреналина (DAT/NET), не вызывая высвобождения моноаминов и обладая слабой серотонинергической активностью. Выраженное и длительное повышение концентраций дофамина и норадреналина оказывает интенсивное стимулирующее действие и сопряжено с высоким риском компульсивного повторного употребления."
+    }
+  },
+  {
+    "class": "cathinoneReleaser",
+    "source": {
+      "summary": "Non-selective Monoamine Releaser (Substituted Cathinone)",
+      "description": "A β-keto amphetamine that enters dopamine, norepinephrine, and serotonin nerve terminals through their transporters (DAT/NET/SERT) and reverses them, releasing all three monoamines. The dopamine-to-serotonin release ratio sets the character: balanced (e.g. mephedrone) is entactogenic-stimulant, dopamine-dominant is more purely stimulating."
+    },
+    "ru": {
+      "summary": "Неселективный стимулятор высвобождения моноаминов (замещённый катинон)",
+      "description": "β-кетоамфетамин, который проникает в окончания дофаминергических, норадренергических и серотонинергических нейронов через их переносчики (DAT/NET/SERT) и обращает их работу, вызывая высвобождение всех трёх моноаминов. Соотношение высвобождения дофамина и серотонина определяет характер действия: сбалансированное (например, у мефедрона) сочетает энтактогенные и стимулирующие эффекты, при преобладании дофамина действие преимущественно стимулирующее."
+    }
+  },
+  {
+    "class": "ccb",
+    "source": {
+      "summary": "Calcium Channel Blocker (Dihydropyridine)",
+      "description": "Blocks L-type voltage-gated calcium channels in vascular smooth muscle, reducing calcium influx and causing vasodilation. Primarily acts on arterial smooth muscle with minimal cardiac effects at therapeutic doses. Reduces peripheral vascular resistance and blood pressure."
+    },
+    "ru": {
+      "summary": "Блокатор кальциевых каналов (дигидропиридин)",
+      "description": "Блокирует потенциалзависимые кальциевые каналы L-типа в гладких мышцах сосудов, уменьшая поступление кальция и вызывая расширение сосудов. Действует преимущественно на гладкие мышцы артерий с минимальным влиянием на сердце при терапевтических дозах. Снижает периферическое сосудистое сопротивление и артериальное давление."
+    }
+  },
+  {
+    "class": "classicalPsychedelic",
+    "source": {
+      "summary": "Serotonin 5-HT2A Receptor Agonist (Classical Psychedelic)",
+      "description": "Primarily acts as an agonist or partial agonist at serotonin 5-HT2A receptors, particularly on layer V pyramidal neurons in the prefrontal cortex. 5-HT2A activation increases glutamate release and enhances cortical excitability, leading to altered perception, cognition, and consciousness. Most classical psychedelics also interact with 5-HT2C, 5-HT1A, and other serotonin receptor subtypes."
+    },
+    "ru": {
+      "summary": "Агонист серотониновых рецепторов 5-HT2A (классический психоделик)",
+      "description": "Действует преимущественно как агонист или частичный агонист серотониновых рецепторов 5-HT2A, особенно на пирамидных нейронах V слоя префронтальной коры. Активация 5-HT2A увеличивает высвобождение глутамата и возбудимость коры, что приводит к изменениям восприятия, мышления и сознания. Большинство классических психоделиков также взаимодействуют с 5-HT2C, 5-HT1A и другими подтипами серотониновых рецепторов."
+    }
+  },
+  {
+    "class": "corticosteroid",
+    "source": {
+      "summary": "Glucocorticoid Receptor Agonist",
+      "description": "Binds to intracellular glucocorticoid receptors, which translocate to the nucleus and modulate gene transcription. Upregulates anti-inflammatory proteins (lipocortins, IL-10) and downregulates pro-inflammatory mediators (cytokines, prostaglandins, leukotrienes). Also suppresses immune cell activation and migration. Metabolic effects include increased gluconeogenesis and altered fat distribution."
+    },
+    "ru": {
+      "summary": "Агонист глюкокортикоидных рецепторов",
+      "description": "Связывается с внутриклеточными глюкокортикоидными рецепторами, которые перемещаются в ядро и модулируют транскрипцию генов. Повышает экспрессию противовоспалительных белков (липокортинов, IL-10) и снижает экспрессию провоспалительных медиаторов (цитокинов, простагландинов, лейкотриенов). Также подавляет активацию и миграцию иммунных клеток. Метаболические эффекты включают усиление глюконеогенеза и изменение распределения жировой ткани."
+    }
+  },
+  {
+    "class": "fluoroquinolone",
+    "source": {
+      "summary": "Bacterial DNA Gyrase and Topoisomerase IV Inhibitor",
+      "description": "Inhibits bacterial DNA gyrase (topoisomerase II) and topoisomerase IV, enzymes essential for DNA replication, transcription, repair, and recombination. DNA gyrase inhibition prevents supercoil relaxation; topoisomerase IV inhibition prevents daughter chromosome separation. These actions are bactericidal. Human topoisomerases are structurally different, providing selectivity."
+    },
+    "ru": {
+      "summary": "Ингибитор бактериальной ДНК-гиразы и топоизомеразы IV",
+      "description": "Ингибирует бактериальную ДНК-гиразу (топоизомеразу II) и топоизомеразу IV — ферменты, необходимые для репликации, транскрипции, репарации и рекомбинации ДНК. Ингибирование ДНК-гиразы препятствует релаксации суперспиралей, а ингибирование топоизомеразы IV — разделению дочерних хромосом. Эти эффекты бактерицидны. Топоизомеразы человека отличаются по строению, что обеспечивает избирательность."
+    }
+  },
+  {
+    "class": "gabapentinoid",
+    "source": {
+      "summary": "Voltage-Gated Calcium Channel α2δ Subunit Ligand",
+      "description": "Binds to the α2δ-1 subunit of voltage-gated calcium channels (VGCCs), reducing calcium influx at presynaptic nerve terminals. This decreases the release of excitatory neurotransmitters including glutamate, norepinephrine, substance P, and calcitonin gene-related peptide. Despite the name, gabapentinoids do not interact with GABA receptors or GABA metabolism."
+    },
+    "ru": {
+      "summary": "Лиганд α2δ-субъединицы потенциалзависимых кальциевых каналов",
+      "description": "Связывается с α2δ-1-субъединицей потенциалзависимых кальциевых каналов (VGCC), уменьшая поступление кальция в пресинаптические нервные окончания. Это снижает высвобождение возбуждающих нейромедиаторов, включая глутамат, норадреналин, субстанцию P и пептид, связанный с геном кальцитонина. Несмотря на название, габапентиноиды не взаимодействуют с рецепторами ГАМК и не влияют на её метаболизм."
+    }
+  },
+  {
+    "class": "ketamineMOA",
+    "source": {
+      "summary": "Non-Competitive NMDA Receptor Antagonist with Rapid Antidepressant Properties",
+      "description": "Acts as a non-competitive antagonist at the NMDA glutamate receptor by binding within the ion channel pore (use-dependent blockade). Produces dissociative anesthesia at higher doses and rapid antidepressant effects at sub-anesthetic doses. The antidepressant mechanism involves enhanced AMPA receptor signaling, increased brain-derived neurotrophic factor (BDNF) release, and activation of the mTOR signaling pathway, promoting rapid synaptic plasticity."
+    },
+    "ru": {
+      "summary": "Неконкурентный антагонист NMDA-рецепторов с быстрым антидепрессивным действием",
+      "description": "Действует как неконкурентный антагонист глутаматного NMDA-рецептора, связываясь внутри поры ионного канала (блокада, зависящая от его активации). При более высоких дозах вызывает диссоциативную анестезию, а при субанестетических — быстрый антидепрессивный эффект. Антидепрессивный механизм включает усиление сигнализации AMPA-рецепторов, увеличение высвобождения нейротрофического фактора головного мозга (BDNF) и активацию сигнального пути mTOR, способствующую быстрой синаптической пластичности."
+    }
+  },
+  {
+    "class": "maobSelective",
+    "source": {
+      "summary": "Selective MAO-B Inhibitor",
+      "description": "Selectively inhibits monoamine oxidase B (MAO-B), which preferentially metabolizes dopamine and phenylethylamine in the brain. At selective doses, increases dopamine availability without significantly affecting serotonin or norepinephrine metabolism, and without requiring dietary tyramine restriction. At higher doses, selectivity is lost and MAO-A is also inhibited."
+    },
+    "ru": {
+      "summary": "Селективный ингибитор МАО-B",
+      "description": "Избирательно ингибирует моноаминоксидазу B (МАО-B), преимущественно метаболизирующую дофамин и фенилэтиламин в мозге. В дозах, при которых сохраняется селективность, повышает доступность дофамина без существенного влияния на метаболизм серотонина или норадреналина и без необходимости ограничивать тирамин в пище. При более высоких дозах селективность утрачивается и ингибируется также МАО-A."
+    }
+  },
+  {
+    "class": "maoi",
+    "source": {
+      "summary": "Irreversible Monoamine Oxidase Inhibitor (MAOI)",
+      "description": "Irreversibly inhibits monoamine oxidase enzymes (MAO-A and MAO-B), which are responsible for the oxidative deamination of monoamine neurotransmitters. MAO-A primarily metabolizes serotonin, norepinephrine, and dopamine; MAO-B primarily metabolizes phenylethylamine and dopamine. Inhibition increases synaptic levels of all monoamines. Requires dietary tyramine restriction due to risk of hypertensive crisis."
+    },
+    "ru": {
+      "summary": "Необратимый ингибитор моноаминоксидазы (ИМАО)",
+      "description": "Необратимо ингибирует ферменты моноаминоксидазы (МАО-A и МАО-B), отвечающие за окислительное дезаминирование моноаминовых нейромедиаторов. МАО-A преимущественно метаболизирует серотонин, норадреналин и дофамин; МАО-B — преимущественно фенилэтиламин и дофамин. Ингибирование повышает синаптические концентрации всех моноаминов. Необходимо ограничение тирамина в пище из-за риска гипертонического криза."
+    }
+  },
+  {
+    "class": "methamphetamine",
+    "source": {
+      "summary": "Monoamine Releasing Agent",
+      "description": "Enters dopamine (DAT), norepinephrine (NET), and serotonin (SERT) nerve terminals and reverses their transporters, releasing all three monoamines. Also agonizes TAAR1 and acts at VMAT2 to redistribute vesicular monoamines into the cytosol."
+    },
+    "ru": {
+      "summary": "Стимулятор высвобождения моноаминов",
+      "description": "Проникает в окончания дофаминергических (DAT), норадренергических (NET) и серотонинергических (SERT) нейронов и обращает работу их переносчиков, высвобождая все три моноамина. Также действует как агонист TAAR1 и воздействует на VMAT2, перераспределяя везикулярные моноамины в цитозоль."
+    }
+  },
+  {
+    "class": "nmdaDissociative",
+    "source": {
+      "summary": "NMDA Receptor Antagonist (Dissociative)",
+      "description": "Blocks N-methyl-D-aspartate (NMDA) glutamate receptors, typically by binding within the ion channel pore as a non-competitive antagonist. NMDA receptor blockade reduces excitatory glutamatergic neurotransmission, producing dissociative anesthesia, analgesia, and altered states of consciousness characterized by feelings of detachment from body and environment."
+    },
+    "ru": {
+      "summary": "Антагонист NMDA-рецепторов (диссоциатив)",
+      "description": "Блокирует глутаматные рецепторы N-метил-D-аспартата (NMDA), обычно связываясь внутри поры ионного канала в качестве неконкурентного антагониста. Блокада NMDA-рецепторов снижает возбуждающую глутаматергическую нейропередачу, вызывая диссоциативную анестезию, обезболивание и изменённые состояния сознания, для которых характерно чувство отделённости от собственного тела и окружающей среды."
+    }
+  },
+  {
+    "class": "nsaid",
+    "source": {
+      "summary": "Cyclooxygenase (COX) Inhibitor (NSAID)",
+      "description": "Reversibly inhibits cyclooxygenase enzymes COX-1 and COX-2, reducing the synthesis of prostaglandins from arachidonic acid. COX-2 inhibition mediates anti-inflammatory and analgesic effects, while COX-1 inhibition reduces gastric mucosal protection. Central prostaglandin inhibition contributes to antipyretic effects."
+    },
+    "ru": {
+      "summary": "Ингибитор циклооксигеназы (ЦОГ), НПВП",
+      "description": "Обратимо ингибирует ферменты циклооксигеназы ЦОГ-1 и ЦОГ-2, уменьшая синтез простагландинов из арахидоновой кислоты. Ингибирование ЦОГ-2 обусловливает противовоспалительное и обезболивающее действие, тогда как ингибирование ЦОГ-1 ослабляет защиту слизистой оболочки желудка. Подавление синтеза простагландинов в ЦНС способствует жаропонижающему действию."
+    }
+  },
+  {
+    "class": "opioidFull",
+    "source": {
+      "summary": "μ-Opioid Receptor (MOR) Full Agonist",
+      "description": "Acts as a full agonist at μ-opioid receptors (MOR), G-protein coupled receptors distributed throughout the central and peripheral nervous system. MOR activation inhibits adenylyl cyclase, opens inwardly rectifying potassium channels, and closes voltage-gated calcium channels, reducing neuronal excitability and neurotransmitter release. Produces analgesia, euphoria, respiratory depression, and decreased gastrointestinal motility."
+    },
+    "ru": {
+      "summary": "Полный агонист μ-опиоидных рецепторов (MOR)",
+      "description": "Действует как полный агонист μ-опиоидных рецепторов (MOR), сопряжённых с G-белками и распространённых в центральной и периферической нервной системе. Активация MOR подавляет аденилатциклазу, открывает калиевые каналы входящего выпрямления и закрывает потенциалзависимые кальциевые каналы, уменьшая возбудимость нейронов и высвобождение нейромедиаторов. Вызывает обезболивание, эйфорию, угнетение дыхания и снижение моторики желудочно-кишечного тракта."
+    }
+  },
+  {
+    "class": "ppi",
+    "source": {
+      "summary": "Proton Pump Inhibitor (PPI)",
+      "description": "Irreversibly inhibits the hydrogen-potassium ATPase (H⁺/K⁺ ATPase, the proton pump) on the luminal surface of gastric parietal cells. This blocks the final step of acid secretion regardless of the stimulus, producing a profound and long-lasting reduction in gastric acid production. Requires activation in the acidic environment of the parietal cell canaliculus."
+    },
+    "ru": {
+      "summary": "Ингибитор протонной помпы (ИПП)",
+      "description": "Необратимо ингибирует водородно-калиевую АТФазу (H⁺/K⁺-АТФазу, протонную помпу) на обращённой к просвету поверхности париетальных клеток желудка. Блокирует конечный этап секреции кислоты независимо от стимула, обеспечивая выраженное и длительное уменьшение её выработки. Требует активации в кислой среде секреторных канальцев париетальной клетки."
+    }
+  },
+  {
+    "class": "racetam",
+    "source": {
+      "summary": "Racetam Nootropic (Glutamatergic/Cholinergic Modulator)",
+      "description": "Exact mechanism not fully established. Modulates AMPA-type glutamate receptors (positive allosteric modulation), enhancing glutamatergic neurotransmission and synaptic plasticity. May also increase acetylcholine turnover and improve cerebral blood flow. Individual racetams vary in their receptor selectivity and additional mechanisms."
+    },
+    "ru": {
+      "summary": "Ноотроп группы рацетамов (глутаматергический и холинергический модулятор)",
+      "description": "Точный механизм установлен не полностью. Модулирует глутаматные рецепторы AMPA-типа (положительная аллостерическая модуляция), усиливая глутаматергическую нейропередачу и синаптическую пластичность. Также может увеличивать оборот ацетилхолина и улучшать мозговой кровоток. Отдельные рацетамы различаются селективностью к рецепторам и дополнительными механизмами."
+    }
+  },
+  {
+    "class": "rima",
+    "source": {
+      "summary": "Reversible Inhibitor of Monoamine Oxidase A (RIMA)",
+      "description": "Selectively and reversibly inhibits MAO-A, increasing synaptic serotonin and norepinephrine. Unlike irreversible MAOIs, the reversible binding allows dietary tyramine to compete for the enzyme, significantly reducing the risk of hypertensive crisis and eliminating the need for strict dietary restrictions."
+    },
+    "ru": {
+      "summary": "Обратимый ингибитор моноаминоксидазы A (ОИМАО-A)",
+      "description": "Избирательно и обратимо ингибирует МАО-A, повышая синаптические концентрации серотонина и норадреналина. В отличие от необратимых ИМАО, обратимое связывание позволяет пищевому тирамину конкурировать за фермент, существенно снижая риск гипертонического криза и устраняя необходимость строгих диетических ограничений."
+    }
+  },
+  {
+    "class": "snri",
+    "source": {
+      "summary": "Serotonin-Norepinephrine Reuptake Inhibitor (SNRI)",
+      "description": "Inhibits both the serotonin transporter (SERT) and the norepinephrine transporter (NET), blocking reuptake of both monoamines from the synaptic cleft. At lower doses, serotonin reuptake inhibition predominates; norepinephrine reuptake inhibition becomes more significant at higher doses. This dual mechanism provides antidepressant and analgesic effects."
+    },
+    "ru": {
+      "summary": "Ингибитор обратного захвата серотонина и норадреналина (СИОЗСН)",
+      "description": "Ингибирует переносчики серотонина (SERT) и норадреналина (NET), блокируя обратный захват обоих моноаминов из синаптической щели. При меньших дозах преобладает ингибирование обратного захвата серотонина; при повышении дозы становится более выраженным ингибирование обратного захвата норадреналина. Этот двойной механизм обеспечивает антидепрессивное и обезболивающее действие."
+    }
+  },
+  {
+    "class": "ssri",
+    "source": {
+      "summary": "Selective Serotonin Reuptake Inhibitor (SSRI)",
+      "description": "Selectively inhibits the serotonin transporter (SERT), blocking the reuptake of serotonin (5-HT) from the synaptic cleft into the presynaptic neuron. This increases serotonin availability at postsynaptic receptors. Therapeutic effects typically require 2–4 weeks as presynaptic 5-HT1A autoreceptors desensitize, allowing sustained serotonergic neurotransmission."
+    },
+    "ru": {
+      "summary": "Селективный ингибитор обратного захвата серотонина (СИОЗС)",
+      "description": "Избирательно ингибирует переносчик серотонина (SERT), блокируя обратный захват серотонина (5-HT) из синаптической щели в пресинаптический нейрон. Повышает доступность серотонина для постсинаптических рецепторов. Терапевтические эффекты обычно требуют 2–4 недель: за это время снижается чувствительность пресинаптических 5-HT1A-ауторецепторов, что обеспечивает устойчивую серотонинергическую нейропередачу."
+    }
+  },
+  {
+    "class": "statin",
+    "source": {
+      "summary": "HMG-CoA Reductase Inhibitor (Statin)",
+      "description": "Competitively inhibits 3-hydroxy-3-methylglutaryl-coenzyme A (HMG-CoA) reductase, the rate-limiting enzyme in hepatic cholesterol synthesis. Reduced intracellular cholesterol upregulates LDL receptor expression on hepatocytes, increasing LDL clearance from the blood. Also produces pleiotropic effects including improved endothelial function and anti-inflammatory activity."
+    },
+    "ru": {
+      "summary": "Ингибитор ГМГ-КоА-редуктазы (статин)",
+      "description": "Конкурентно ингибирует 3-гидрокси-3-метилглутарил-коэнзим A (ГМГ-КоА)-редуктазу — фермент, определяющий скорость синтеза холестерина в печени. Снижение внутриклеточного холестерина повышает экспрессию рецепторов ЛПНП на гепатоцитах, усиливая выведение ЛПНП из крови. Также вызывает плейотропные эффекты, включая улучшение функции эндотелия и противовоспалительное действие."
+    }
+  },
+  {
+    "class": "tca",
+    "source": {
+      "summary": "Tricyclic Antidepressant (TCA)",
+      "description": "Inhibits the reuptake of serotonin and norepinephrine by blocking SERT and NET. Unlike SSRIs and SNRIs, TCAs also significantly antagonize histamine H1, muscarinic M1, and α1-adrenergic receptors, which accounts for their sedative, anticholinergic, and orthostatic hypotension side effects. The ratio of serotonin to norepinephrine reuptake inhibition varies between individual TCAs."
+    },
+    "ru": {
+      "summary": "Трициклический антидепрессант (ТЦА)",
+      "description": "Ингибирует обратный захват серотонина и норадреналина, блокируя SERT и NET. В отличие от СИОЗС и СИОЗСН, ТЦА также обладают выраженным антагонизмом к гистаминовым H1-, мускариновым M1- и α1-адренорецепторам, что обусловливает седативные и антихолинергические побочные эффекты, а также ортостатическую гипотензию. Соотношение ингибирования обратного захвата серотонина и норадреналина различается между отдельными ТЦА."
+    }
+  },
+  {
+    "class": "triptan",
+    "source": {
+      "summary": "Serotonin 5-HT1B/1D Receptor Agonist (Triptan)",
+      "description": "Selectively activates serotonin 5-HT1B receptors on cranial blood vessels (causing vasoconstriction of dilated meningeal arteries) and 5-HT1D receptors on trigeminal nerve terminals (inhibiting release of vasoactive neuropeptides including CGRP and substance P). This dual action reverses the pathophysiology of migraine: vasodilation and neurogenic inflammation."
+    },
+    "ru": {
+      "summary": "Агонист серотониновых 5-HT1B/1D-рецепторов (триптан)",
+      "description": "Избирательно активирует серотониновые 5-HT1B-рецепторы сосудов головы (вызывая сужение расширенных менингеальных артерий) и 5-HT1D-рецепторы окончаний тройничного нерва (подавляя высвобождение вазоактивных нейропептидов, включая CGRP и субстанцию P). Это двойное действие обращает патофизиологические процессы мигрени: расширение сосудов и нейрогенное воспаление."
+    }
+  },
+  {
+    "class": "typicalAP",
+    "source": {
+      "summary": "Dopamine D2 Receptor Antagonist (First-Generation Antipsychotic)",
+      "description": "Blocks dopamine D2 receptors in the mesolimbic pathway, reducing dopaminergic neurotransmission associated with positive psychotic symptoms. Also blocks D2 receptors in the nigrostriatal pathway (causing extrapyramidal symptoms), tuberoinfundibular pathway (causing hyperprolactinemia), and mesocortical pathway. Most also antagonize histamine H1, muscarinic, and α1-adrenergic receptors to varying degrees."
+    },
+    "ru": {
+      "summary": "Антагонист дофаминовых D2-рецепторов (антипсихотик первого поколения)",
+      "description": "Блокирует дофаминовые D2-рецепторы мезолимбического пути, уменьшая дофаминергическую нейропередачу, связанную с продуктивными психотическими симптомами. Также блокирует D2-рецепторы нигростриарного (вызывая экстрапирамидные симптомы), тубероинфундибулярного (вызывая гиперпролактинемию) и мезокортикального путей. Большинство таких средств также в разной степени блокируют гистаминовые H1-, мускариновые и α1-адренорецепторы."
+    }
+  },
+  {
+    "class": "zDrug",
+    "source": {
+      "summary": "GABA-A Receptor Agonist (α1-Selective)",
+      "description": "Binds to the benzodiazepine site on GABA-A receptors with preferential selectivity for the α1 subunit, which is predominantly associated with sedation and hypnosis. This selectivity produces hypnotic effects with less anxiolytic, anticonvulsant, and muscle relaxant activity compared to benzodiazepines, though selectivity diminishes at higher doses."
+    },
+    "ru": {
+      "summary": "Агонист ГАМК-A-рецепторов (α1-селективный)",
+      "description": "Связывается с бензодиазепиновым участком ГАМК-A-рецепторов, преимущественно с рецепторами, содержащими α1-субъединицу, которая в основном связана с седацией и снотворным действием. Такая селективность обеспечивает снотворный эффект с меньшей анксиолитической, противосудорожной и миорелаксирующей активностью по сравнению с бензодиазепинами, хотя при более высоких дозах селективность уменьшается."
+    }
+  }
+]
