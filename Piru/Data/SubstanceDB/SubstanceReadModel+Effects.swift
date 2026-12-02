@@ -28,6 +28,16 @@ extension SubstanceReadModel {
     /// was English-only, because the label was translated once at the vocabulary
     /// level. For English it is simply `e.text` (already the canonical PW name).
     nonisolated static func localizedEffectLabelSQL(_ language: ContentLanguage) -> String {
+        if language == .ru {
+            return """
+            COALESCE(
+                (SELECT lbl.label FROM effect_vocab_labels lbl
+                  WHERE lbl.vocab_id = e.vocab_id AND lbl.language = 'ru'),
+                (SELECT lbl.label FROM effect_vocab_labels lbl
+                  WHERE lbl.vocab_id = e.vocab_id AND lbl.language = 'en'),
+                e.text)
+            """
+        }
         guard language.isChinese else { return "e.text" }
         return """
         COALESCE(
@@ -59,6 +69,16 @@ extension SubstanceReadModel {
     /// the vocabulary bridges it. Pair this with ``subjectiveLanguageFilterSQL``
     /// — on its own the COALESCE would fall through to a Han `se.name`.
     nonisolated static func subjectiveLabelSQL(_ language: ContentLanguage) -> String {
+        if language == .ru {
+            return """
+            COALESCE(
+                (SELECT lbl.label FROM effect_vocab_labels lbl
+                  WHERE lbl.vocab_id = se.vocab_id AND lbl.language = 'ru'),
+                (SELECT lbl.label FROM effect_vocab_labels lbl
+                  WHERE lbl.vocab_id = se.vocab_id AND lbl.language = 'en'),
+                se.name)
+            """
+        }
         guard language.isChinese else {
             return """
             COALESCE(

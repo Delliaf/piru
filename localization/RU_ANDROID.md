@@ -15,3 +15,7 @@ CI uses the existing macOS Android workflow, triggered by push to localization/r
 The Android staging step now applies 616 curated Russian name mappings to the already checksum-verified *copy* of the bundled database, without changing substance IDs, canonical identities, aliases, dose data, calculations, source priority or the upstream manifest. ContentLanguage recognizes ru (including ru-RU); missing titles remain canonical, and prose still falls back to English. The exact matched count is printed at staging; mappings are not a claim of full coverage of the 1,680-substance catalog. External articles and free-text pharmacology are still untranslated. No runtime network translation is used.
 
 The APK workflow now coalesces new pushes on the same ref, so subsequent localization commits do not queue redundant macOS jobs indefinitely. A real device/emulator test is still required.
+
+## Reference vocabulary
+
+All 23 English category mechanism summaries and descriptions are translated with their exact source text pinned; staging fails if that text changes. All 263 IDs listed in upstream effect_vocab_zh.json now have Russian labels. The actual bundled vocabulary may contain additional IDs; staging reports those separately. Russian label resolution falls back to English, while numeric pharmacology and original source rows remain untouched. Untranslated per-substance prose remains in its source language, and external web pages are not yet translated. This is not a clinical review.

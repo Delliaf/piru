@@ -1,0 +1,232 @@
+{
+  "Stimulant": {
+    "source": {
+      "summary": "Central Nervous System Stimulant",
+      "description": "Increases central nervous system activity by enhancing monoamine neurotransmission, typically through increased release or reduced reuptake of dopamine and/or norepinephrine. The specific mechanism varies by substance class (releasing agents, reuptake inhibitors, or receptor agonists). Effects include increased alertness, attention, and energy."
+    },
+    "ru": {
+      "summary": "Стимулятор центральной нервной системы",
+      "description": "Повышает активность центральной нервной системы, усиливая моноаминергическую нейропередачу, как правило, за счёт увеличения высвобождения или снижения обратного захвата дофамина и/или норадреналина. Конкретный механизм зависит от класса вещества (стимуляторы высвобождения, ингибиторы обратного захвата или агонисты рецепторов). Эффекты включают повышение бодрости, внимания и энергичности."
+    }
+  },
+  "Psychedelic": {
+    "source": {
+      "summary": "Serotonin 5-HT2A Receptor Agonist (Classical Psychedelic)",
+      "description": "Primarily acts as an agonist or partial agonist at serotonin 5-HT2A receptors, particularly on layer V pyramidal neurons in the prefrontal cortex. 5-HT2A activation increases glutamate release and enhances cortical excitability, leading to altered perception, cognition, and consciousness. Most classical psychedelics also interact with 5-HT2C, 5-HT1A, and other serotonin receptor subtypes."
+    },
+    "ru": {
+      "summary": "Агонист серотониновых рецепторов 5-HT2A (классический психоделик)",
+      "description": "Действует преимущественно как агонист или частичный агонист серотониновых рецепторов 5-HT2A, особенно на пирамидных нейронах V слоя префронтальной коры. Активация 5-HT2A увеличивает высвобождение глутамата и возбудимость коры, что приводит к изменениям восприятия, мышления и сознания. Большинство классических психоделиков также взаимодействуют с 5-HT2C, 5-HT1A и другими подтипами серотониновых рецепторов."
+    }
+  },
+  "Dissociative": {
+    "source": {
+      "summary": "NMDA Receptor Antagonist (Dissociative)",
+      "description": "Blocks N-methyl-D-aspartate (NMDA) glutamate receptors, typically by binding within the ion channel pore as a non-competitive antagonist. NMDA receptor blockade reduces excitatory glutamatergic neurotransmission, producing dissociative anesthesia, analgesia, and altered states of consciousness characterized by feelings of detachment from body and environment."
+    },
+    "ru": {
+      "summary": "Антагонист NMDA-рецепторов (диссоциатив)",
+      "description": "Блокирует глутаматные рецепторы N-метил-D-аспартата (NMDA), обычно связываясь внутри поры ионного канала в качестве неконкурентного антагониста. Блокада NMDA-рецепторов снижает возбуждающую глутаматергическую нейропередачу, вызывая диссоциативную анестезию, обезболивание и изменённые состояния сознания, для которых характерно чувство отделённости от собственного тела и окружающей среды."
+    }
+  },
+  "Opioid": {
+    "source": {
+      "summary": "μ-Opioid Receptor Ligand",
+      "description": "Acts at μ-opioid receptors (MOR), G-protein coupled receptors distributed throughout the central and peripheral nervous system. MOR activation inhibits adenylyl cyclase, opens inwardly rectifying potassium channels, and closes voltage-gated calcium channels, reducing neuronal excitability and neurotransmitter release. The result is analgesia, euphoria, respiratory depression, and slowed gastrointestinal transit. How far this particular compound activates the receptor, and whether it also engages κ or δ, is not characterized here; the receptor panel below carries whatever has been measured for it."
+    },
+    "ru": {
+      "summary": "Лиганд μ-опиоидных рецепторов",
+      "description": "Действует на μ-опиоидные рецепторы (MOR) — рецепторы, сопряжённые с G-белками и распространённые в центральной и периферической нервной системе. Активация MOR подавляет аденилатциклазу, открывает калиевые каналы входящего выпрямления и закрывает потенциалзависимые кальциевые каналы, снижая возбудимость нейронов и высвобождение нейромедиаторов. Это приводит к обезболиванию, эйфории, угнетению дыхания и замедлению продвижения содержимого по желудочно-кишечному тракту. Степень активации рецептора именно этим соединением и его взаимодействие с κ- или δ-рецепторами здесь не охарактеризованы; результаты измерений для него приведены ниже в разделе рецепторов."
+    }
+  },
+  "Benzodiazepine": {
+    "source": {
+      "summary": "GABA-A Positive Allosteric Modulator (Benzodiazepine)",
+      "description": "Binds to the benzodiazepine site at the interface of α and γ subunits on GABA-A receptors, acting as a positive allosteric modulator. Enhances the effect of GABA by increasing the frequency of chloride channel opening, leading to neuronal hyperpolarization and reduced excitability. Produces anxiolytic, sedative, hypnotic, anticonvulsant, and muscle relaxant effects."
+    },
+    "ru": {
+      "summary": "Положительный аллостерический модулятор ГАМК-A-рецепторов (бензодиазепин)",
+      "description": "Связывается с бензодиазепиновым участком на границе α- и γ-субъединиц ГАМК-A-рецепторов, действуя как положительный аллостерический модулятор. Усиливает действие ГАМК, повышая частоту открытия хлоридных каналов, что приводит к гиперполяризации нейронов и снижению их возбудимости. Обладает анксиолитическим, седативным, снотворным, противосудорожным и миорелаксирующим действием."
+    }
+  },
+  "GABAergic": {
+    "source": {
+      "summary": "Voltage-Gated Calcium Channel α2δ Subunit Ligand",
+      "description": "Binds to the α2δ-1 subunit of voltage-gated calcium channels (VGCCs), reducing calcium influx at presynaptic nerve terminals. This decreases the release of excitatory neurotransmitters including glutamate, norepinephrine, substance P, and calcitonin gene-related peptide. Despite the name, gabapentinoids do not interact with GABA receptors or GABA metabolism."
+    },
+    "ru": {
+      "summary": "Лиганд α2δ-субъединицы потенциалзависимых кальциевых каналов",
+      "description": "Связывается с α2δ-1-субъединицей потенциалзависимых кальциевых каналов (VGCC), уменьшая поступление кальция в пресинаптические нервные окончания. Это снижает высвобождение возбуждающих нейромедиаторов, включая глутамат, норадреналин, субстанцию P и пептид, связанный с геном кальцитонина. Несмотря на название, габапентиноиды не взаимодействуют с рецепторами ГАМК и не влияют на её метаболизм."
+    }
+  },
+  "Empathogen": {
+    "source": {
+      "summary": "Monoamine Releasing Agent (Serotonin-Predominant)",
+      "description": "Increases synaptic serotonin, dopamine, and norepinephrine, with a predominant serotonergic component that distinguishes empathogens from classical stimulants. Many also stimulate the release of oxytocin from the hypothalamus, contributing to prosocial effects, emotional openness, and feelings of empathy and connectedness."
+    },
+    "ru": {
+      "summary": "Стимулятор высвобождения моноаминов (преимущественно серотонина)",
+      "description": "Повышает концентрации серотонина, дофамина и норадреналина в синапсах; преобладающий серотонинергический компонент отличает эмпатогены от классических стимуляторов. Многие из них также стимулируют высвобождение окситоцина из гипоталамуса, способствуя просоциальным эффектам, эмоциональной открытости и ощущению эмпатии и связи с другими людьми."
+    }
+  },
+  "Cannabinoid": {
+    "source": {
+      "summary": "Cannabinoid CB1/CB2 Receptor Agonist",
+      "description": "Acts as an agonist at cannabinoid CB1 receptors in the central nervous system and CB2 receptors in immune tissues. CB1 activation inhibits adenylyl cyclase and modulates ion channels via Gi/Go proteins, reducing neurotransmitter release (particularly GABA and glutamate) in brain regions involved in reward, memory, coordination, and pain perception."
+    },
+    "ru": {
+      "summary": "Агонист каннабиноидных рецепторов CB1/CB2",
+      "description": "Действует как агонист каннабиноидных рецепторов CB1 в центральной нервной системе и CB2 в иммунных тканях. Активация CB1 подавляет аденилатциклазу и модулирует ионные каналы через белки Gi/Go, уменьшая высвобождение нейромедиаторов (особенно ГАМК и глутамата) в областях мозга, связанных с системой вознаграждения, памятью, координацией и восприятием боли."
+    }
+  },
+  "Nootropic": {
+    "source": {
+      "summary": "Cognitive-Enhancing Agent (Nootropic)",
+      "description": "Nootropic agents enhance cognitive function through diverse mechanisms which may include modulation of acetylcholine, glutamate, or monoamine neurotransmitter systems; improvement of cerebral blood flow; neuroprotection through antioxidant activity; or modulation of neuroplasticity signaling cascades. Mechanisms vary widely and are substance-specific."
+    },
+    "ru": {
+      "summary": "Средство, улучшающее когнитивные функции (ноотроп)",
+      "description": "Ноотропные средства улучшают когнитивные функции посредством различных механизмов, которые могут включать модуляцию ацетилхолиновой, глутаматной или моноаминергической нейропередачи; улучшение мозгового кровотока; нейропротекцию за счёт антиоксидантной активности; либо модуляцию сигнальных каскадов нейропластичности. Механизмы существенно различаются и зависят от конкретного вещества."
+    }
+  },
+  "Depressant": {
+    "source": {
+      "summary": "Central Nervous System Depressant",
+      "description": "Reduces central nervous system excitability, typically through enhancement of inhibitory GABAergic neurotransmission and/or reduction of excitatory glutamatergic neurotransmission. Produces sedation, anxiolysis, and muscle relaxation in a dose-dependent manner."
+    },
+    "ru": {
+      "summary": "Средство, угнетающее центральную нервную систему",
+      "description": "Снижает возбудимость центральной нервной системы, обычно посредством усиления тормозной ГАМКергической и/или ослабления возбуждающей глутаматергической нейропередачи. Вызывает дозозависимые седативные, анксиолитические и миорелаксирующие эффекты."
+    }
+  },
+  "OrexinAntagonist": {
+    "source": {
+      "summary": "Dual Orexin Receptor Antagonist (DORA)",
+      "description": "Competitively blocks the orexin (hypocretin) receptors OX1R and OX2R, the targets of the wake-promoting neuropeptides orexin-A and orexin-B released from the lateral hypothalamus. Rather than broadly sedating the brain like a GABAergic hypnotic, it withdraws a specific \"stay awake\" drive that stabilizes arousal, permitting the natural transition into sleep with largely preserved sleep architecture and arousability. Because it does not enhance GABA or depress brainstem respiratory centers, it lacks the respiratory-depression synergy and dependence liability of benzodiazepines, Z-drugs, and other GABAergic sedatives."
+    },
+    "ru": {
+      "summary": "Двойной антагонист орексиновых рецепторов (DORA)",
+      "description": "Конкурентно блокирует орексиновые (гипокретиновые) рецепторы OX1R и OX2R — мишени поддерживающих бодрствование нейропептидов орексина-A и орексина-B, высвобождаемых латеральным гипоталамусом. Вместо общего седативного действия на мозг, характерного для ГАМКергических снотворных, он устраняет специфический сигнал поддержания бодрствования, позволяя естественно перейти ко сну с преимущественно сохранённой архитектурой сна и способностью к пробуждению. Согласно исходному описанию, поскольку он не усиливает действие ГАМК и не угнетает дыхательные центры ствола мозга, ему не свойственны характерные для бензодиазепинов, Z-препаратов и других ГАМКергических седативных средств синергизм угнетения дыхания и риск зависимости."
+    }
+  },
+  "Antidepressant": {
+    "source": {
+      "summary": "Antidepressant (Monoamine Modulator)",
+      "description": "Modulates monoamine neurotransmitter systems (serotonin, norepinephrine, and/or dopamine) through various mechanisms including reuptake inhibition, enzyme inhibition, or receptor modulation. The specific mechanism depends on the drug class. Therapeutic effects typically develop over 2–6 weeks."
+    },
+    "ru": {
+      "summary": "Антидепрессант (модулятор моноаминов)",
+      "description": "Модулирует моноаминергические системы нейропередачи (серотонин, норадреналин и/или дофамин) посредством различных механизмов, включая ингибирование обратного захвата, ингибирование ферментов или модуляцию рецепторов. Конкретный механизм зависит от класса препарата. Терапевтический эффект обычно развивается в течение 2–6 недель."
+    }
+  },
+  "Antipsychotic": {
+    "source": {
+      "summary": "Antipsychotic (Dopamine Receptor Antagonist)",
+      "description": "Blocks dopamine D2 receptors in the mesolimbic pathway, reducing positive psychotic symptoms. Whether this compound also carries the 5-HT2A antagonism that distinguishes the second-generation agents, and the histamine, muscarinic and adrenergic activity that drives sedation and orthostasis, varies across the class and is not characterized here."
+    },
+    "ru": {
+      "summary": "Антипсихотическое средство (антагонист дофаминовых рецепторов)",
+      "description": "Блокирует дофаминовые D2-рецепторы мезолимбического пути, уменьшая продуктивную психотическую симптоматику. Наличие антагонизма 5-HT2A, отличающего препараты второго поколения, а также гистаминергической, мускариновой и адренергической активности, обусловливающей седативное действие и ортостатические реакции, различается внутри класса и для этого соединения здесь не охарактеризовано."
+    }
+  },
+  "Analgesic": {
+    "source": {
+      "summary": "Analgesic Agent",
+      "description": "Reduces pain perception through mechanisms that may include inhibition of prostaglandin synthesis, activation of endogenous opioid pathways, modulation of descending pain inhibitory circuits, or blockade of peripheral nociceptor sensitization. The specific mechanism depends on the drug class."
+    },
+    "ru": {
+      "summary": "Анальгетик",
+      "description": "Уменьшает восприятие боли посредством механизмов, которые могут включать подавление синтеза простагландинов, активацию эндогенных опиоидных путей, модуляцию нисходящих путей торможения боли или блокирование сенситизации периферических ноцицепторов. Конкретный механизм зависит от класса препарата."
+    }
+  },
+  "Antihistamine": {
+    "source": {
+      "summary": "Histamine H1 Receptor Antagonist",
+      "description": "Blocks histamine H1 receptors, reducing the itching, flare, wheal and vasodilation of the histamine response. Whether this compound crosses into the central nervous system (the difference between a sedating first-generation antihistamine with a muscarinic load and a peripherally selective second-generation one) is not characterized here."
+    },
+    "ru": {
+      "summary": "Антагонист гистаминовых H1-рецепторов",
+      "description": "Блокирует гистаминовые H1-рецепторы, уменьшая зуд, покраснение, образование волдырей и расширение сосудов при гистаминовой реакции. Способность этого соединения проникать в центральную нервную систему (отличие седативных антигистаминных препаратов первого поколения с мускариновыми эффектами от периферически селективных препаратов второго поколения) здесь не охарактеризована."
+    }
+  },
+  "Cardiovascular": {
+    "source": {
+      "summary": "Cardiovascular Agent",
+      "description": "Modulates cardiovascular function through mechanisms including adrenergic receptor blockade, calcium channel inhibition, renin-angiotensin system modulation, or direct vasodilation. The specific mechanism depends on the drug class."
+    },
+    "ru": {
+      "summary": "Средство, действующее на сердечно-сосудистую систему",
+      "description": "Модулирует функцию сердечно-сосудистой системы посредством механизмов, включающих блокаду адренорецепторов, блокирование кальциевых каналов, модуляцию ренин-ангиотензиновой системы или непосредственное расширение сосудов. Конкретный механизм зависит от класса препарата."
+    }
+  },
+  "Antimicrobial": {
+    "source": {
+      "summary": "Antimicrobial Agent",
+      "description": "Eliminates or inhibits the growth of microorganisms by targeting microbial-specific processes such as cell wall synthesis, protein synthesis, nucleic acid replication, metabolic pathways, or cell membrane integrity."
+    },
+    "ru": {
+      "summary": "Противомикробное средство",
+      "description": "Уничтожает микроорганизмы или подавляет их рост, воздействуя на специфические для них процессы, например синтез клеточной стенки, синтез белка, репликацию нуклеиновых кислот, метаболические пути или целостность клеточной мембраны."
+    }
+  },
+  "Gastrointestinal": {
+    "source": {
+      "summary": "Gastrointestinal Agent",
+      "description": "Modulates digestive function through mechanisms such as acid secretion inhibition, motility modulation, mucosal protection, or neurotransmitter receptor interactions in the enteric nervous system."
+    },
+    "ru": {
+      "summary": "Средство, действующее на желудочно-кишечный тракт",
+      "description": "Модулирует пищеварительную функцию посредством подавления секреции кислоты, изменения моторики, защиты слизистой оболочки или взаимодействия с рецепторами нейромедиаторов энтеральной нервной системы."
+    }
+  },
+  "Respiratory": {
+    "source": {
+      "summary": "Respiratory Agent",
+      "description": "Modulates airway function through mechanisms including bronchodilation via β2-adrenergic agonism or anticholinergic blockade, anti-inflammatory effects from corticosteroids, mast cell stabilization, or leukotriene receptor antagonism."
+    },
+    "ru": {
+      "summary": "Средство, действующее на дыхательную систему",
+      "description": "Модулирует функцию дыхательных путей посредством расширения бронхов за счёт агонизма β2-адренорецепторов или антихолинергической блокады, противовоспалительного действия кортикостероидов, стабилизации тучных клеток или антагонизма лейкотриеновых рецепторов."
+    }
+  },
+  "Endocrine": {
+    "source": {
+      "summary": "Endocrine Agent",
+      "description": "Modulates hormonal signaling through receptor agonism or antagonism, enzyme inhibition affecting hormone synthesis or metabolism, or direct hormone replacement. Interacts with the hypothalamic-pituitary-endocrine axes."
+    },
+    "ru": {
+      "summary": "Средство, действующее на эндокринную систему",
+      "description": "Модулирует гормональную сигнализацию посредством агонизма или антагонизма рецепторов, ингибирования ферментов синтеза или метаболизма гормонов либо непосредственного замещения гормонов. Взаимодействует с гипоталамо-гипофизарными эндокринными осями."
+    }
+  },
+  "Immunological": {
+    "source": {
+      "summary": "Immunomodulatory Agent",
+      "description": "Modulates immune system function through mechanisms such as inhibition of inflammatory cytokine production, suppression of T-cell or B-cell activation, complement system modulation, or targeted inhibition of specific immune pathways."
+    },
+    "ru": {
+      "summary": "Иммуномодулирующее средство",
+      "description": "Модулирует работу иммунной системы посредством подавления продукции воспалительных цитокинов, подавления активации T- или B-клеток, модуляции системы комплемента либо направленного ингибирования отдельных иммунных сигнальных путей."
+    }
+  },
+  "Supplement": {
+    "source": {
+      "summary": "Dietary Supplement",
+      "description": "Supports physiological functions through various mechanisms including enzyme cofactor activity, antioxidant effects, neurotransmitter precursor supply, hormonal modulation, or direct receptor interactions. Mechanisms vary widely and are substance-specific."
+    },
+    "ru": {
+      "summary": "Пищевая добавка",
+      "description": "Поддерживает физиологические функции посредством различных механизмов, включая действие в качестве ферментного кофактора, антиоксидантные эффекты, обеспечение предшественниками нейромедиаторов, гормональную модуляцию или непосредственное взаимодействие с рецепторами. Механизмы существенно различаются и зависят от вещества."
+    }
+  },
+  "Other": {
+    "source": {
+      "summary": "Pharmacological Agent",
+      "description": "This substance's mechanism may involve several targets or may not be fully known. For detail, see a pharmacology reference."
+    },
+    "ru": {
+      "summary": "Фармакологическое средство",
+      "description": "Механизм действия этого вещества может включать несколько мишеней или быть изучен не полностью. Подробности см. в фармакологическом справочнике."
+    }
+  }
+}
