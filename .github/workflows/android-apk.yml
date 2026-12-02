@@ -23,55 +23,7 @@ permissions:
   contents: read
 
 jobs:
-  cleanup-old-runs:
-    name: Remove superseded Android build runs
-    if: github.ref == 'refs/heads/localization/ru-android'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-      contents: read
-    steps:
-      - name: Keep only the newest localization build
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          API="repos/$GITHUB_REPOSITORY"
-          LIST="$API/actions/workflows/android-apk.yml/runs?per_page=100"
-          FILTER=".workflow_runs[] | select(.head_branch == \"localization/ru-android\" and .run_number < $GITHUB_RUN_NUMBER) | .id"
-          OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
-          for id in $OLD; do
-            test "$id" != "$GITHUB_RUN_ID"
-            status=$(gh api "$API/actions/runs/$id" --jq .status)
-            if [ "$status" != completed ]; then
-              gh api -X POST "$API/actions/runs/$id/cancel" || true
-            fi
-          done
-          for attempt in $(seq 1 24); do
-            OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
-            if [ -z "$OLD" ]; then
-              echo "All previous localization builds removed."
-              exit 0
-            fi
-            for id in $OLD; do
-              test "$id" != "$GITHUB_RUN_ID"
-              status=$(gh api "$API/actions/runs/$id" --jq .status 2>/dev/null || true)
-              if [ "$status" = completed ]; then
-                gh api -X DELETE "$API/actions/runs/$id"
-                echo "Removed obsolete build $id"
-              fi
-            done
-            sleep 5
-          done
-          OLD=$(gh api --paginate "$LIST" --jq "$FILTER")
-          if [ -n "$OLD" ]; then
-            echo "::warning::Some old run records are still present: $OLD"
-          fi
-
   translation-check:
-    needs: cleanup-old-runs
     name: Russian localization and database integrity
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -80,13 +32,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/cache/restore@v4
+        id: original-db
+        with:
+          path: Piru/Data/piru-substances.sqlite
+          key: piru-original-db-${{ hashFiles('Piru/Data/manifest.json') }}
+      - name: Fetch and verify exact original database
+        run: pipeline/fetch-db.sh
+      - uses: actions/cache/save@v4
+        if: steps.original-db.outputs.cache-hit != 'true'
+        with:
+          path: Piru/Data/piru-substances.sqlite
+          key: piru-original-db-${{ hashFiles('Piru/Data/manifest.json') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Piru-original-catalog
+          path: Piru/Data/piru-substances.sqlite
+          retention-days: 90
+          if-no-files-found: error
       - name: Validate UI and database overlays on real upstream data
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/ru-check"
           cp Piru/Localizable.xcstrings "$RUNNER_TEMP/ru-check/Localizable.xcstrings"
           python3 localization/apply_ru_android.py "$RUNNER_TEMP/ru-check/Localizable.xcstrings"
-          pipeline/fetch-db.sh
           cp Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/apply_ru_substance_names.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
           python3 localization/apply_ru_reference.py "$RUNNER_TEMP/ru-check/catalog.sqlite"
@@ -96,6 +65,8 @@ jobs:
           python3 localization/verify_ru_overlay.py Piru/Data/piru-substances.sqlite "$RUNNER_TEMP/ru-check/catalog.sqlite"
 
   apk:
+    # Pushes only validate resources; explicitly dispatch to compile the native app.
+    if: github.event_name == 'workflow_dispatch'
     needs: translation-check
     permissions:
       contents: write
@@ -198,8 +169,15 @@ jobs:
                  "$PIRU_ANDROID/downloads/ndk.zip"
           df -h "$GITHUB_WORKSPACE"
 
-      - name: Substance database
-        run: pipeline/fetch-db.sh
+      - name: Restore exact verified database from Linux validation
+        uses: actions/download-artifact@v4
+        with:
+          name: Piru-original-catalog
+          path: Piru/Data
+      - name: Verify the original catalog again
+        run: |
+          python3 -c 'import hashlib,json,pathlib; p=pathlib.Path("Piru/Data"); assert hashlib.sha256((p/"piru-substances.sqlite").read_bytes()).hexdigest()==json.loads((p/"manifest.json").read_text())["sqlite_sha256"]'
+
 
       # staging clones six vendored repositories, and a runner's network drops one of
       # them often enough to fail the whole build on a clone that would work a minute

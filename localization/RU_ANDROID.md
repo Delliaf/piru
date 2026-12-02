@@ -43,3 +43,9 @@ Compared against the 1,680-record substances snapshot. Added 451 exact canonical
 ## Individual mechanisms
 
 100 of 100 curated individual mechanism articles translated directly from their exact English source, preserving all source references. Other source articles and free-text fields are not yet comprehensively translated. This is linguistic translation, not independent clinical verification.
+
+## Build recovery: 2026-12-02
+
+Automatic cancellation/deletion of older run records was removed; standard concurrency remains. Pushes now run only Linux translation/integrity validation. A full macOS build requires explicit workflow dispatch. The original verified DB is cached by the exact manifest hash and saved as a 90-day artifact; the macOS job downloads that same input instead of re-fetching the mutable upstream release.
+
+The earlier original DB asset 8b9c8b60… was replaced upstream. This branch explicitly updates the manifest to the published upstream content snapshot 2026-12-02.1 from d4efd947ea828ff377eb6fc0c6399cb36338d61b, schema 6, 1682 substances, SHA-256 f33a953dfc2c4f1294ae53488875f82ca50f4e4c23ad165a450b7321bd2abbb4. GitHub's release asset metadata matches the committed upstream manifest exactly. This is a data-only upstream revision, not a source-code rebase; CI must validate the exact translation overlays against it and an actual full APK/device test remains required. Existing Russian prose remains source-exact; changed source prose does not receive stale translations. Do not ignore a checksum mismatch or substitute an unverified asset.
