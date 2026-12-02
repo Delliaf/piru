@@ -1,8 +1,5 @@
 name: Android localization fast build (Linux)
 on:
-  push:
-    branches:
-      - localization/linux-fast-build
   workflow_dispatch:
 
 permissions:
@@ -52,7 +49,7 @@ jobs:
   fast-apk:
     if: github.ref == 'refs/heads/localization/linux-fast-build'
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -110,8 +107,8 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$PIRU_KEYSTORE_B64" && test -n "$PIRU_KEYSTORE_PASSWORD"
-          sdkmanager "build-tools;36.0.0"
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          test -x "$TOOLS/zipalign" && test -x "$TOOLS/apksigner" && test -x "$TOOLS/aapt"
           umask 077
           KEY="$RUNNER_TEMP/piru-fast.p12"
           trap 'rm -f "$KEY"' EXIT

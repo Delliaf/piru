@@ -25,6 +25,7 @@ class OfficialTests(unittest.TestCase):
         self.files = {
             r.DB: self.db.read_bytes(),
             r.PREFIX+"fr.lproj/Localizable.strings": b'"Settings" = "Reglages";\n',
+            r.PREFIX+"base.lproj/Localizable.strings": b'"generated" = "preserved";\n',
             "AndroidManifest.xml": b"manifest",
             "classes.dex": b"dex",
             "lib/arm64-v8a/libPiru.so": b"native",
@@ -58,6 +59,7 @@ class OfficialTests(unittest.TestCase):
             self.assertNotIn("META-INF/CERT.RSA",z.namelist())
             self.assertIn("Настройки",z.read(r.PREFIX+"ru.lproj/Localizable.strings").decode())
             self.assertEqual(z.read(r.PREFIX+"ru.lproj/Localizable.strings"),z.read(r.PREFIX+"en.lproj/Localizable.strings"))
+            self.assertIn(b'"generated" = "preserved";',z.read(r.PREFIX+"ru.lproj/Localizable.strings"))
     def test_bad_apk_hash(self):
         with self.assertRaisesRegex(ValueError,"APK SHA"):
             self.run_repack(apk="0"*64)
@@ -66,6 +68,7 @@ class OfficialTests(unittest.TestCase):
             self.run_repack(db="0"*64)
     def test_missing_localization_layout(self):
         del self.files[r.PREFIX+"fr.lproj/Localizable.strings"]
+        del self.files[r.PREFIX+"base.lproj/Localizable.strings"]
         with self.assertRaisesRegex(ValueError,"No Skip"):
             self.run_repack()
     def test_placeholder(self):

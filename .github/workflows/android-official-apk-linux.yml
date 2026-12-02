@@ -78,7 +78,7 @@ jobs:
   sign:
     if: github.ref == 'refs/heads/localization/linux-fast-build'
     needs: prepare
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/download-artifact@v4
@@ -96,8 +96,8 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$PIRU_KEYSTORE_B64" && test -n "$PIRU_KEYSTORE_PASSWORD"
-          sdkmanager "build-tools;36.0.0"
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          test -x "$TOOLS/zipalign" && test -x "$TOOLS/apksigner" && test -x "$TOOLS/aapt"
           umask 077
           KEY="$RUNNER_TEMP/piru-ui.p12"
           trap 'rm -f "$KEY"' EXIT

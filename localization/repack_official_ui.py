@@ -83,12 +83,16 @@ def repackage(base, output, source, mapping, evidence, original_db, *, expected_
         with sqlite3.connect(Path(original_db).resolve().as_uri() + "?mode=ro", uri=True) as db:
             if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
                 raise ValueError("Original bundled SQLite integrity check failed")
-        replacements = {
-            PREFIX + "ru.lproj/" + UI: table,
-            PREFIX + "en.lproj/" + UI: table,
-            PREFIX + "base.lproj/" + UI: table,
-            PREFIX + UI: table,
-        }
+        # The original base/en tables also contain generated entries. Keep them.
+        # SkipFoundation's OpenStep reader assigns each encountered key into its
+        # dictionary, so the appended source-exact Russian entries take precedence.
+        base_table = PREFIX + "base.lproj/" + UI
+        fallback = src.read(base_table) if base_table in old_names else b""
+        replacements = {}
+        for name in (PREFIX + "ru.lproj/" + UI, PREFIX + "en.lproj/" + UI,
+                     base_table, PREFIX + UI):
+            existing = src.read(name) if name in old_names else fallback
+            replacements[name] = existing.rstrip(b"\n") + b"\n" + table
         if XC in old_names:
             xc = json.loads(src.read(XC))
             if set(xc["strings"]) != set(ru):
