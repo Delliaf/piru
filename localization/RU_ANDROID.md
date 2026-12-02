@@ -42,4 +42,4 @@ Compared against the 1,680-record substances snapshot. Added 451 exact canonical
 
 ## Individual mechanisms
 
-35 of 100 curated individual mechanism articles translated directly from their exact English source, preserving all source references. The remaining items and other source articles are not yet translated. This is linguistic translation, not independent clinical verification.
+100 of 100 curated individual mechanism articles translated directly from their exact English source, preserving all source references. Other source articles and free-text fields are not yet comprehensively translated. This is linguistic translation, not independent clinical verification.
