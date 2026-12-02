@@ -1,0 +1,130 @@
+name: Official APK Russian UI (Linux experimental)
+on:
+  push:
+    branches:
+      - localization/linux-fast-build
+    paths:
+      - '.github/workflows/android-official-apk-linux.yml'
+      - 'localization/repack_official_ui.py'
+      - 'localization/test_repack_official_ui.py'
+      - 'localization/ru_android.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: official-ru-ui-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test resource-only repackaging
+        run: python3 localization/test_repack_official_ui.py
+      - name: Get pinned official APK and its exact source catalog
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/official"
+          BASE=cefe40ebe15602db3e1867d9cae59263b2a16ece
+          if ! git cat-file -e "$BASE^{commit}"; then
+            git fetch --no-tags https://github.com/kageroumado/piru.git "$BASE"
+          fi
+          git show "$BASE:Piru/Localizable.xcstrings" > "$RUNNER_TEMP/official/Localizable.xcstrings"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/official/base.apk" \
+            https://github.com/kageroumado/piru/releases/download/android-v1.15/Piru-1.15.apk
+          echo "bcc41b30abf7af42fe7b40a06adb6efc2adbab3ae3ca51094f32bb83b74a4237  $RUNNER_TEMP/official/base.apk" | sha256sum -c -
+          python3 -m zipfile -l "$RUNNER_TEMP/official/base.apk" > "$RUNNER_TEMP/official/apk-entries.txt"
+          grep -E 'piru/module/Resources/.*(Localizable|sqlite)' "$RUNNER_TEMP/official/apk-entries.txt" || true
+      - name: Repackage UI, verify immutable data and executable members
+        run: |
+          set -euo pipefail
+          python3 localization/repack_official_ui.py \
+            --base "$RUNNER_TEMP/official/base.apk" \
+            --output "$RUNNER_TEMP/official/Piru-1.15-ru-ui-unsigned.apk" \
+            --source "$RUNNER_TEMP/official/Localizable.xcstrings" \
+            --evidence "$RUNNER_TEMP/official/provenance.json" \
+            --original-db "$RUNNER_TEMP/official/piru-substances.sqlite"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-apk-inspection
+          path: |
+            ${{ runner.temp }}/official/apk-entries.txt
+            ${{ runner.temp }}/official/provenance.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Piru-original-catalog-v1.15
+          path: ${{ runner.temp }}/official/piru-substances.sqlite
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-ru-ui-unsigned
+          path: |
+            ${{ runner.temp }}/official/Piru-1.15-ru-ui-unsigned.apk
+            ${{ runner.temp }}/official/provenance.json
+          retention-days: 14
+          if-no-files-found: error
+
+  sign:
+    if: github.ref == 'refs/heads/localization/linux-fast-build'
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: official-ru-ui-unsigned
+          path: unsigned
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Align and sign with the permanent fork key
+        env:
+          PIRU_KEYSTORE_B64: ${{ secrets.PIRU_KEYSTORE_B64 }}
+          PIRU_KEYSTORE_PASSWORD: ${{ secrets.PIRU_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$PIRU_KEYSTORE_B64" && test -n "$PIRU_KEYSTORE_PASSWORD"
+          sdkmanager "build-tools;36.0.0"
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          umask 077
+          KEY="$RUNNER_TEMP/piru-ui.p12"
+          trap 'rm -f "$KEY"' EXIT
+          printf '%s' "$PIRU_KEYSTORE_B64" | base64 --decode > "$KEY"
+          "$TOOLS/zipalign" -P 16 -f 4 unsigned/Piru-1.15-ru-ui-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          mkdir -p "$RUNNER_TEMP/output"
+          APK="$RUNNER_TEMP/output/Piru-1.15-ru-ui-test.apk"
+          "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias piru \
+            --ks-pass env:PIRU_KEYSTORE_PASSWORD --key-pass env:PIRU_KEYSTORE_PASSWORD \
+            --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
+            --out "$APK" "$RUNNER_TEMP/aligned.apk"
+          "$TOOLS/zipalign" -c -P 16 4 "$APK"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          BADGING=$("$TOOLS/aapt" dump badging "$APK")
+          printf '%s\n' "$BADGING" | grep -F "package: name='glass.kagerou.piru'"
+          printf '%s\n' "$BADGING" | grep -F "versionName='1.15'"
+          printf '%s\n' "$BADGING" | grep -F "versionCode='88'"
+          CERT=$("$TOOLS/apksigner" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          test -n "$CERT"
+          printf '%s\n' "$CERT" > "$RUNNER_TEMP/output/signing-cert-sha256.txt"
+          cp unsigned/provenance.json "$RUNNER_TEMP/output/"
+          cd "$RUNNER_TEMP/output"
+          sha256sum Piru-1.15-ru-ui-test.apk > Piru-1.15-ru-ui-test.apk.sha256
+          echo "Experimental UI-only APK; no native or database changes. Device validation required." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Piru-1.15-ru-ui-test
+          path: ${{ runner.temp }}/output/
+          if-no-files-found: error
+          retention-days: 30
