@@ -83,7 +83,7 @@ def generate(database, output, cache):
         outputs = translator.translate_batch(tokens, beam_size=2, max_decoding_length=480,
                                              max_batch_size=2048, batch_type="tokens")
         for src, out in zip(batch,outputs):
-            hyp = tokenizer.convert_tokens_to_string(out.hypotheses[0]).replace("</s>","").strip()
+            hyp = tokenizer.spm_target.decode_pieces([p for p in out.hypotheses[0] if p not in ("</s>","<pad>")]).strip()
             if safe(src,hyp):
                 translated[src] = hyp
         if i % 1024 == 0:
